@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>陶泥纹创数字平台 · 管理后台</title>
+<style>
+  body { font-family: -apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:#0f1730; color:#e8eefc; margin:0; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  .sub { color:#9fb0d6; font-size:13px; margin-bottom:18px; }
+  .top { display:flex; gap:10px; align-items:center; margin-bottom:18px; flex-wrap:wrap; }
+  .top input { padding:8px 10px; border-radius:8px; border:1px solid #2c3c66; background:#16224a; color:#fff; }
+  .top select { padding:8px 10px; border-radius:8px; border:1px solid #2c3c66; background:#16224a; color:#fff; }
+  .top button { padding:8px 16px; border:0; border-radius:8px; background:#d6a64b; color:#1a1206; font-weight:700; cursor:pointer; }
+  .cards { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:24px; }
+  .card { background:#16224a; border:1px solid #2c3c66; border-radius:12px; padding:14px 20px; min-width:120px; }
+  .card b { display:block; font-size:26px; color:#ffd98a; }
+  .card span { color:#9fb0d6; font-size:12px; }
+  section { background:#121d3f; border:1px solid #2c3c66; border-radius:12px; padding:16px; margin-bottom:20px; }
+  section h2 { font-size:16px; margin:0 0 12px; color:#ffd98a; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th,td { text-align:left; padding:8px 10px; border-bottom:1px solid #24315c; vertical-align:top; }
+  th { color:#9fb0d6; font-weight:600; }
+  .empty { color:#7e8cae; padding:10px 0; }
+  pre { white-space:pre-wrap; margin:0; }
+  .logo-thumb { width:40px; height:40px; border-radius:8px; object-fit:cover; background:#1c2a52; display:block; }
+  .logo-none { width:40px; height:40px; border-radius:8px; background:#1c2a52; display:flex; align-items:center; justify-content:center; color:#5d6d92; font-size:11px; }
+  .badge { padding:2px 9px; border-radius:999px; font-size:12px; white-space:nowrap; }
+  .badge.pending { background:rgba(214,166,75,.2); color:#ffd98a; }
+  .badge.approved { background:rgba(60,180,110,.18); color:#7ee2a8; }
+  .badge.rejected { background:rgba(226,58,46,.18); color:#ffb3ac; }
+  .act { display:flex; gap:6px; }
+  .act button { padding:5px 12px; border-radius:6px; border:1px solid #3a4c7c; background:#1c2a52; color:#dbe6ff; cursor:pointer; font-size:12px; }
+  .act button.ok { background:#2f7d4f; border-color:#2f7d4f; color:#fff; }
+  .act button.no { background:#8a2f2a; border-color:#8a2a25; color:#fff; }
+  .act button:disabled { opacity:.5; cursor:default; }
+  .act .done { color:#7e8cae; font-size:12px; }
+</style>
+</head>
+<body>
+  <h1>陶泥纹创数字平台 · 管理后台</h1>
+  <div class="sub">审核商家入驻 · 查看用户、咨询、定制需求与版权订单（数据来自后端 SQLite）</div>
+  <div class="top">
+    <input id="key" placeholder="管理员密钥" value="wenxuge-admin-2026" />
+    <button onclick="load()">加载数据</button>
+  </div>
+  <div class="cards" id="cards"></div>
+
+  <section>
+    <h2>商家入驻审核</h2>
+    <div class="top" style="margin-bottom:12px;">
+      <select id="mStatus" onchange="loadMerchants()">
+        <option value="">全部申请</option>
+        <option value="pending">待审核</option>
+        <option value="approved">已通过</option>
+        <option value="rejected">已驳回</option>
+      </select>
+      <span class="sub" style="margin:0;">点「通过」后该用户立即变为商家，刷新首页导航即可进入商家后台</span>
+    </div>
+    <div id="merchants"><div class="empty">加载中...</div></div>
+  </section>
+
+  <section><h2>商城订单</h2><div id="shopOrders"></div></section>
+
+  <section><h2>版权订单</h2><div id="orders"></div></section>
+  <section><h2>定制需求</h2><div id="customs"></div></section>
+  <section><h2>咨询留言</h2><div id="consults"></div></section>
+  <section><h2>注册用户</h2><div id="users"></div></section>
+
+<script>
+const STATUS_LABEL = { pending: '待审核', approved: '已通过', rejected: '已驳回' };
+
+function esc(v){ return String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function adminKey(){ return document.getElementById('key').value.trim(); }
+
+async function load(){
+  const key = adminKey();
+  const res = await fetch('/api/admin/overview', { headers: { 'X-Admin-Key': key } });
+  if(!res.ok){ alert('加载失败：'+(await res.text())); return; }
+  const d = await res.json();
+  const cards = document.getElementById('cards');
+  cards.innerHTML = Object.entries(d.counts).map(([k,v])=>`<div class="card"><b>${v}</b><span>${k}</span></div>`).join('');
+  renderTable('shopOrders', (d.shop_orders || []).map(function (r) {
+    return Object.assign({}, r, { total_amount: ((Number(r.total_amount) || 0) / 100).toFixed(2) });
+  }), ['order_no','merchant_id','receiver_name','receiver_phone','address','total_amount','status','created_at']);
+  renderTable('orders', d.orders, ['order_no','pattern_name','price','status','contact','created_at']);
+  renderTable('customs', d.customs, ['id','name','contact','usage','style','requirement','created_at']);
+  renderTable('consults', d.consults, ['id','name','contact','message','created_at']);
+  renderTable('users', d.users, ['id','account','name','created_at']);
+}
+
+function renderTable(id, rows, cols){
+  const el = document.getElementById(id);
+  if(!rows || !rows.length){ el.innerHTML = '<div class="empty">暂无数据</div>'; return; }
+  let h = '<table><thead><tr>'+cols.map(c=>`<th>${c}</th>`).join('')+'</tr></thead><tbody>';
+  for(const r of rows){
+    h += '<tr>'+cols.map(c=>`<td><pre>${esc(r[c])}</pre></td>`).join('')+'</tr>';
+  }
+  h += '</tbody></table>';
+  el.innerHTML = h;
+}
+
+/* ---------------- 商家入驻审核 ---------------- */
+async function loadMerchants(){
+  const el = document.getElementById('merchants');
+  const st = document.getElementById('mStatus').value;
+  el.innerHTML = '<div class="empty">加载中...</div>';
+  let res;
+  try {
+    res = await fetch('/api/admin/merchants' + (st ? ('?status=' + encodeURIComponent(st)) : ''),
+      { headers: { 'X-Admin-Key': adminKey() } });
+  } catch (e) {
+    el.innerHTML = '<div class="empty">加载失败：' + esc(e.message) + '</div>';
+    return;
+  }
+  if(!res.ok){ el.innerHTML = '<div class="empty">加载失败：' + esc(await res.text()) + '</div>'; return; }
+  const d = await res.json();
+  const rows = (d && d.items) || [];
+  if(!rows.length){ el.innerHTML = '<div class="empty">暂无入驻申请</div>'; return; }
+
+  let h = '<table><thead><tr>'
+    + '<th>ID</th><th>Logo</th><th>店铺</th><th>申请人</th><th>电话</th><th>简介</th><th>状态</th><th>提交时间</th><th>操作</th>'
+    + '</tr></thead><tbody>';
+  for(const r of rows){
+    const logo = r.logo
+      ? `<img class="logo-thumb" src="${esc(r.logo)}" alt="${esc(r.shop_name)}" onerror="this.style.display='none'" />`
+      : '<div class="logo-none">无</div>';
+    const acts = r.status === 'approved'
+      ? '<span class="done">已生效</span>'
+      : `<div class="act"><button class="ok" onclick="review(${r.id},'approve')">通过</button>`
+        + `<button class="no" onclick="review(${r.id},'reject')">驳回</button></div>`;
+    h += '<tr>'
+      + `<td>${r.id}</td>`
+      + `<td>${logo}</td>`
+      + `<td><b>${esc(r.shop_name)}</b></td>`
+      + `<td>${esc(r.user_name || '')}<br/><span class="done">${esc(r.account || '')}</span></td>`
+      + `<td>${esc(r.phone || '—')}</td>`
+      + `<td><pre>${esc(r.intro || '—')}</pre>`
+      + (r.reject_reason ? `<div class="done">驳回原因：${esc(r.reject_reason)}</div>` : '')
+      + `</td>`
+      + `<td><span class="badge ${esc(r.status)}">${esc(STATUS_LABEL[r.status] || r.status)}</span></td>`
+      + `<td>${esc(r.created_at || '')}</td>`
+      + `<td>${acts}</td>`
+      + '</tr>';
+  }
+  h += '</tbody></table>';
+  el.innerHTML = h;
+}
+
+async function review(id, action){
+  const key = adminKey();
+  const body = {};
+  if(action === 'reject'){
+    const reason = prompt('驳回原因（会显示给申请人，可留空）：', '资料不完整，请补充店铺信息');
+    if(reason === null) return;
+    body.reason = reason;
+  } else if(!confirm('确认通过这条入驻申请？该用户将立即变为商家。')) {
+    return;
+  }
+  let res;
+  try {
+    res = await fetch('/api/admin/merchants/' + id + '/' + action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Admin-Key': key },
+      body: JSON.stringify(body)
+    });
+  } catch (e) {
+    alert('操作失败：' + e.message);
+    return;
+  }
+  if(!res.ok){ alert('操作失败：' + (await res.text())); return; }
+  await loadMerchants();
+  load();
+}
+
+load();
+loadMerchants();
+</script>
+</body>
+</html>

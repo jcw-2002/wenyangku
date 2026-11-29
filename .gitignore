@@ -24,7 +24,7 @@ __pycache__/
 .env
 
 
-dist/
+# dist/ 是前端构建产物，部署时必须提交（站点图片都在 dist/assets/ 里）
 uploads/
 
 .env.*

@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>陶泥纹创数字平台 | Guizhou Pattern Library</title>
+  <link rel="stylesheet" href="styles.css?v=28" />
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="#home">
+        <span class="brand-mark">
+          <img src="assets/logo.png" alt="匠心铸梦" height="44" />
+        </span>
+        <span class="brand-text">陶泥纹创数字平台</span>
+      </a>
+      <nav class="primary-nav">
+        <a href="#home" class="active">首页</a>
+        <a href="#library">纹样库</a>
+        <a href="#categories">素材库</a>
+        <a href="#craft">练泥工艺</a>
+        <a href="#products">产品介绍</a>
+        <a href="#team">团队动态</a>
+        <a href="#about">关于</a>
+      </nav>
+      <div class="nav-tools">
+        <div class="nav-search" id="navSearch">
+          <button class="icon-btn" id="navSearchBtn" title="搜索" aria-label="搜索">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+            </svg>
+          </button>
+          <input id="navSearchInput" class="nav-search-input" type="text" placeholder="搜索纹样：民族风 / 创意装饰…" />
+        </div>
+        <a class="ghost-btn js-custom" role="button" tabindex="0" style="cursor:pointer;">定制服务</a>
+        <a class="ghost-btn js-consult" role="button" tabindex="0" style="cursor:pointer;">合作咨询</a>
+        <!-- 商家入口：状态由 shop-entry.js 根据登录状态 + /api/merchant/me 动态渲染 -->
+        <a class="ghost-btn nav-merchant" id="navMerchant" role="button" tabindex="0" hidden></a>
+        <a class="ghost-btn nav-cart" id="navCart" href="shop.html#cart" hidden>购物车<b class="nav-cart-count" id="navCartCount" hidden>0</b></a>
+        <button class="login-btn" id="openLogin">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>
+          </svg>
+          登录 / 注册
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 英雄区 -->
+  <section id="home" class="hero">
+    <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="kicker">中国西南 · 山河之间 · 一针一线</p>
+      <h1 class="hero-title">
+        <span>陶泥纹创</span>
+        <span class="title-accent">数字平台</span>
+      </h1>
+      <p class="hero-sub">
+        "陶泥纹创"聚焦非遗技艺传承与创新，搭建集纹样库、工艺流程、产品展示和团队动态于一体的数字网站。纹样库以方便匠人使用为核心，系统收录传统陶器纹样，并按阴刻、阳刻等工艺分类，提供线稿、效果图和应用说明，便于检索、临摹与再创作。工艺流程模块拆解选泥、球磨，练泥等环节，让传统技艺可视、可学、可传。产品模块展示基于陶泥料开发的文创与生活器物。团队动态记录研发、参赛、合作与推广进展，展现青年创新实践。项目以数字技术连接传统技艺与当代需求，打造陶泥料文化传承、匠人赋能与产品创新的综合平台。
+      </p>
+      <div class="hero-actions">
+        <a class="solid-btn big" href="#library">进入纹样库</a>
+        <a class="ghost-btn big" href="#about">了解贵州</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b>3.2<span>万</span></b><span>纹样数据</span></div>
+      <div class="stat"><b>260<span>万+</span></b><span>可编辑素材</span></div>
+      <div class="stat"><b>320<span>+</span></b><span>纹样专题</span></div>
+      <div class="stat"><b>1,999<span>+</span></b><span>提取色彩</span></div>
+    </div>
+  </section>
+
+  <!-- 顶部纹样走马灯 -->
+  <section class="strip" aria-label="精选纹样">
+    <div class="strip-track" id="stripTrack"></div>
+  </section>
+
+  <!-- 纹样库 -->
+  <section id="library" class="library">
+    <!-- ↓↓↓ 纹样使用教程（横向 5 步；不加入导航栏） ↓↓↓ -->
+    <div class="flow-block" id="guide">
+      <h3 class="flow-title">纹样使用教程</h3>
+      <p class="flow-sub">以铜鼓太阳纹为例，五步看懂一块纹样从选定、线稿、阴阳雕刻到烧制成品的全过程。</p>
+
+      <div class="guide-row" id="guideRow" aria-label="纹样使用教程五步"></div>
+    </div>
+    <!-- ↑↑↑ 纹样使用教程 结束 ↑↑↑ -->
+    <div class="section-head">
+      <h2>纹样库</h2>
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="searchInput" type="text" placeholder="搜索纹样：蝴蝶 / 铜鼓 / 太阳 / 花鸟…" />
+      </div>
+    </div>
+
+    <p class="result-count" id="resultCount"></p>
+
+    <div class="grid" id="patternGrid"></div>
+
+    <div class="loadmore">
+      <button class="ghost-btn" id="loadMoreBtn">加载更多</button>
+    </div>
+  </section>
+
+  <!-- 分类专题 -->
+  <section id="categories" class="topics">
+    <h2 class="section-title">素材库</h2>
+    <div class="topic-grid" id="topicGrid"></div>
+  </section>
+
+  <!-- 练泥工艺 -->
+  <section id="craft" class="craft-section">
+    <h2 class="section-title">练泥工艺</h2>
+    <p class="craft-sub">从一抔山土到可用之泥，六道工序缺一不可 —— 点击下方流程节点，观看每一步的实拍演示。</p>
+
+    <!-- 视频播放区 -->
+    <div class="craft-stage">
+      <div class="craft-player">
+        <video id="craftVideo" controls playsinline preload="metadata" poster="assets/craft/step1.jpg" src="assets/craft/step1.mp4"></video>
+      </div>
+      <div class="craft-stage-info">
+        <span class="craft-badge" id="craftBadge">第 1 步 · 共 6 步</span>
+        <h3 id="craftName">采泥</h3>
+        <p id="craftDesc">深入山间采掘原生矿泥，挑选黏性适中、含砂少的优质陶土，为一方器物的诞生取回最初的原料。</p>
+        <div class="craft-stage-nav">
+          <button type="button" class="craft-arrow" id="craftPrev">← 上一步</button>
+          <button type="button" class="craft-arrow" id="craftNext">下一步 →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 流程图 -->
+    <ol class="craft-flow" id="craftFlow" aria-label="练泥六步流程"></ol>
+  </section>
+
+  <!-- 产品介绍 -->
+  <section id="products" class="products-section">
+    <h2 class="section-title">产品介绍</h2>
+    <div class="cat-tabs" id="catTabs" role="tablist">
+      <button type="button" class="cat-tab active" data-cat="yazhou" role="tab" aria-selected="true">
+        <b>牙舟陶类</b><span>68 件</span>
+        <em>牙舟陶 · 绿釉窑变 · 冰裂开片</em>
+      </button>
+      <button type="button" class="cat-tab" data-cat="tutao" role="tab" aria-selected="false">
+        <b>贵州砂陶类</b><span>23 件</span>
+        <em>织金白胶泥 · 无烟煤调砂 · 熏烧渗碳</em>
+      </button>
+      <button type="button" class="cat-tab" data-cat="taotao" role="tab" aria-selected="false">
+        <b>贵州土陶类</b><span>5 件</span>
+        <em>本地陶土 · 通体施釉 · 高温窑烧</em>
+      </button>
+    </div>
+    <div class="sub-tabs" id="subTabs" role="tablist" hidden></div>
+    <div class="product-grid" id="productGrid">
+      <a class="product-card" data-cat="yazhou" data-sub="茶具" href="product.html?id=1">
+        <div class="product-img"><img src="assets/products/y01.webp" alt="青釉德钟" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>青釉德钟</h3>
+            <span class="product-price">¥130<i>/个</i></span>
+          </div>
+          <p class="product-desc">德钟壶的命名巧妙融合了"德"的精神内核与"钟"的形态特征。被赋予"鸣钟示礼""钟鸣鼎食"的文化象征。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="茶具" href="product.html?id=2">
+        <div class="product-img"><img src="assets/products/y02.webp" alt="孔雀蓝公道杯" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>孔雀蓝公道杯</h3>
+            <span class="product-price">¥52<i>/个</i></span>
+          </div>
+          <p class="product-desc">将杯身曲线模拟山涧溪流的弧度，杯嘴设计成瀑布倾泻的形态，注水时仿佛水流自山石间奔涌而出，搭配透明玻璃材质，茶汤流动如"清泉石上流"</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="茶具" href="product.html?id=3">
+        <div class="product-img"><img src="assets/products/y03.webp" alt="孔雀蓝花瓣盏" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>孔雀蓝花瓣盏</h3>
+            <span class="product-price">¥78<i>/个</i></span>
+          </div>
+          <p class="product-desc">传统文化中的孔雀意象亦为设计注入精神内核。《禽经》有云"孔雀，瑞鸟也"，其羽毛的眼状斑纹象征"福慧双修"；而花瓣盏的器型则暗合宋代"盏中观禅"的茶事传统，将文人"一花一世界"的微观宇宙观，凝结于掌心可握的方寸之间。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="茶具" href="product.html?id=4">
+        <div class="product-img"><img src="assets/products/y04.webp" alt="孔雀蓝缠枝铃铛杯" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>孔雀蓝缠枝铃铛杯</h3>
+            <span class="product-price">¥45.5<i>/个</i></span>
+          </div>
+          <p class="product-desc">杯身采用“上敛下丰”的鹅蛋弧造型，握感贴合掌心弧度，藤蔓交错间的留白处点缀细碎花瓣纹，隐喻“繁华共生”的东方智慧</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="茶具" href="product.html?id=5">
+        <div class="product-img"><img src="assets/products/y05.webp" alt="孔雀蓝缠枝马蹄杯" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>孔雀蓝缠枝马蹄杯</h3>
+            <span class="product-price">¥45.5<i>/个</i></span>
+          </div>
+          <p class="product-desc">缠枝纹作为贯穿千年的经典纹样，以"生生不息、延绵不绝"的藤蔓结构为骨架，承载着古人对自然生命力的敬畏与吉祥寓意，马蹄杯作为经典器型暗藏"握之温润、饮之清雅"的人机工学智慧</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="茶具" href="product.html?id=6">
+        <div class="product-img"><img src="assets/products/y06.webp" alt="孔雀蓝四方杯" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>孔雀蓝四方杯</h3>
+            <span class="product-price">¥45.5<i>/个</i></span>
+          </div>
+          <p class="product-desc">品茶时，手持方杯感受棱角的力量，观色时体会孔雀蓝的深邃，实现"观器-品茶-悟道"的沉浸式体验。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="茶具" href="product.html?id=7">
+        <div class="product-img"><img src="assets/products/y07.webp" alt="孔雀蓝云纹盏" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>孔雀蓝云纹盏</h3>
+            <span class="product-price">¥78<i>/个</i></span>
+          </div>
+          <p class="product-desc">孔雀蓝，取色于孔雀尾羽在光线下折射的深邃蓝调，兼具宝石的华贵与天空的澄澈；云纹，则是中国传统文化中最具生命力的符号之一，承载着"行云流水"的哲学意境与"吉祥如意"的美好祈愿。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="茶具" href="product.html?id=8">
+        <div class="product-img"><img src="assets/products/y08.webp" alt="青釉云桥壶" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>青釉云桥壶</h3>
+            <span class="product-price">¥130<i>/个</i></span>
+          </div>
+          <p class="product-desc">青釉云桥壶的创作，是一场传统工艺与当代设计的对话，一次自然意象与文化符号的融合。青釉映着茶汤的色泽，这座"云桥"便真正架起了人与自然、传统与现代、实用与美学的精神通道，让每一次品茗都成为一场跨越时空的文化之旅。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="茶具" href="product.html?id=9">
+        <div class="product-img"><img src="assets/products/y09.webp" alt="青釉方圆壶" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>青釉方圆壶</h3>
+            <span class="product-price">¥130<i>/个</i></span>
+          </div>
+          <p class="product-desc">青釉方圆壶的创作源于对中国传统"方圆哲学"的当代诠释。"天圆地方"的宇宙观不仅是古人对世界的认知，更凝练为一种平衡共生的美学法则</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="茶具" href="product.html?id=10">
+        <div class="product-img"><img src="assets/products/y10.webp" alt="青釉窑变德钟壶" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>青釉窑变德钟壶</h3>
+            <span class="product-price">¥166.4<i>/个</i></span>
+          </div>
+          <p class="product-desc">青釉窑变德钟壶的设计，是一场“守正创新”的实践：以传统德钟壶为形，承续东方器物的形制哲学；以青釉窑变为魂，让自然窑火赋予器物永恒的生命力。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="茶具" href="product.html?id=11">
+        <div class="product-img"><img src="assets/products/y11.webp" alt="青釉窑变云桥壶" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>青釉窑变云桥壶</h3>
+            <span class="product-price">¥166.4<i>/个</i></span>
+          </div>
+          <p class="product-desc">青釉窑变云桥壶的设计灵感，植根于中国传统文化中“天人合一”的哲学思想与自然意象的交融。“云”与“桥”是华夏文明中极具象征意义的文化符号</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="茶具" href="product.html?id=12">
+        <div class="product-img"><img src="assets/products/y12.webp" alt="青釉窑变三足青铜壶" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>青釉窑变三足青铜壶</h3>
+            <span class="product-price">¥192.4<i>/个</i></span>
+          </div>
+          <p class="product-desc">青釉窑变三足青铜壶的设计，并非对传统的复刻式致敬而是一场创造性转化：以青铜的"礼"承载文化记忆，以青釉的"雅"诠释东方美学以窑变的"变"拥抱自然偶然以三足的"稳"锚定人文秩序</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="茶具" href="product.html?id=13">
+        <div class="product-img"><img src="assets/products/y13.webp" alt="青釉窑变公道杯" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>青釉窑变公道杯</h3>
+            <span class="product-price">¥78<i>/个</i></span>
+          </div>
+          <p class="product-desc">保留偶然之美杯身可能浮现的“霞彩斑”如星火点缀，每一件作品都是独一无二的“自然画作”，呼应茶道“一期一会”的珍惜之意</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="茶具" href="product.html?id=14">
+        <div class="product-img"><img src="assets/products/y14.webp" alt="青釉窑变缠枝马蹄杯" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>青釉窑变缠枝马蹄杯</h3>
+            <span class="product-price">¥58.5<i>/个</i></span>
+          </div>
+          <p class="product-desc">缠枝纹的循环往复则承载着"生生不息"的吉祥寓意。马蹄杯的器型轮廓取自宋代文人雅士"举杯邀月"的生活场景，将实用功能与诗意美学熔铸为一体</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="茶具" href="product.html?id=15">
+        <div class="product-img"><img src="assets/products/y15.webp" alt="青釉窑变缠枝铃铛杯" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>青釉窑变缠枝铃铛杯</h3>
+            <span class="product-price">¥58.5<i>/个</i></span>
+          </div>
+          <p class="product-desc">青釉如一抹永恒的底色，窑变似自然的神来之笔，缠枝纹承载着生生不息的东方哲思在方寸杯盏间构建起传统与现代对话的美学空间。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="茶具" href="product.html?id=16">
+        <div class="product-img"><img src="assets/products/y16.webp" alt="青釉窑变圆融杯" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>青釉窑变圆融杯</h3>
+            <span class="product-price">¥58.5<i>/个</i></span>
+          </div>
+          <p class="product-desc">青釉窑变圆融杯的设计，是一场关于“平衡”的修行：平衡传统与现代，平衡人工与自然，平衡功能与意境。它以“圆融”为精神内核，让千年窑火的偶然性成为独一无二的美学语言，让冰冷的陶瓷拥有了温度与灵魂</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="茶具" href="product.html?id=17">
+        <div class="product-img"><img src="assets/products/y17.webp" alt="青釉窑变云纹盏" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>青釉窑变云纹盏</h3>
+            <span class="product-price">¥182<i>/个</i></span>
+          </div>
+          <p class="product-desc">采用“阴刻浅浮雕”技法，在盏壁外侧刻绘连绵云纹,与窑变釉色的流动感形成“纹随釉走，釉因纹活”的互动效果。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="茶具" href="product.html?id=18">
+        <div class="product-img"><img src="assets/products/y18.webp" alt="青釉窑变禅定三才盖碗" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>青釉窑变禅定三才盖碗</h3>
+            <span class="product-price">¥104<i>/个</i></span>
+          </div>
+          <p class="product-desc">盖为天，托为地，碗为人，三者相依相生，"禅定"的主题，则源于对当代人精神困境的观照在快节奏的生活中，人们亟需一方能安放身心的角落，而茶器，正是连接日常与修行的桥梁。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="茶具" href="product.html?id=19">
+        <div class="product-img"><img src="assets/products/y19.webp" alt="青釉窑变撇口杯" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>青釉窑变撇口杯</h3>
+            <span class="product-price">¥39<i>/个</i></span>
+          </div>
+          <p class="product-desc">杯口沿外撇呈45°弧度，注水时水流沿撇口自然收束，避免溅溢；品饮时唇沿与杯口的接触面积适中，茶香在敞口处形成“气团”，便于闻香识韵。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="茶具" href="product.html?id=20">
+        <div class="product-img"><img src="assets/products/y20.webp" alt="青釉窑变石瓢壶" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>青釉窑变石瓢壶</h3>
+            <span class="product-price">¥208<i>/个</i></span>
+          </div>
+          <p class="product-desc">将圈足改为三足鼎立式支钉足，赋予静态器型以“欲立而立”的生命力。将传统直流嘴创新为“龙首引泉”造型，是设计的点睛之笔，其核心在于“形神兼备”的文化表达：</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="茶具" href="product.html?id=21">
+        <div class="product-img"><img src="assets/products/y21.webp" alt="青釉窑变八方壶" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>青釉窑变八方壶</h3>
+            <span class="product-price">¥208<i>/个</i></span>
+          </div>
+          <p class="product-desc">八方象征东、南、西、北、东南、西南、东北、西北八个方位，暗含“天地四方，万物归一”的宇宙观。壶底承托八棱圈足，与壶盖的八方捉手形成上下呼应，构建起“天圆地方”的微型宇宙模型。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="茶具" href="product.html?id=22">
+        <div class="product-img"><img src="assets/products/y22.webp" alt="青釉石瓢壶" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>青釉石瓢壶</h3>
+            <span class="product-price">¥130<i>/个</i></span>
+          </div>
+          <p class="product-desc">设计灵感源自《周易》“天行健，君子以自强不息”：龙嘴象征“天行”的刚健，青釉代表“地势”的厚德，石瓢壶的稳重器型则暗合“君子之道”。壶底刻“和光同尘”篆书款，取《道德经》“和其光，同其尘”之意，传递“器以载道”的东方哲学。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="茶具" href="product.html?id=23">
+        <div class="product-img"><img src="assets/products/y23.webp" alt="青釉八方壶" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>青釉八方壶</h3>
+            <span class="product-price">¥130<i>/个</i></span>
+          </div>
+          <p class="product-desc">在釉色上，追求"类玉非玉"的含蓄之美，呼应中国人"温润而泽"的君子品格；在器型上，以八方象征"海纳百川"的胸怀，契合茶道"和而不同"的包容性。当茶汤注入壶中，青釉在茶水浸润下愈发莹润，开片纹路随使用时间逐渐显现，实现"人与器共成长"的东方器物美学</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="摆件" href="product.html?id=24">
+        <div class="product-img"><img src="assets/products/y24.webp" alt="梵净山流香塔" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>梵净山流香塔</h3>
+            <span class="product-price">¥188<i>/套</i></span>
+          </div>
+          <p class="product-desc">梵净山奇石褶皱纹理，蓝白云雾釉</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="摆件" href="product.html?id=25">
+        <div class="product-img"><img src="assets/products/y25.webp" alt="傩面笔筒" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>傩面笔筒</h3>
+            <span class="product-price">¥108<i>/个</i></span>
+          </div>
+          <p class="product-desc">傩戏面具怒眉羽饰，蓝棕釉色</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="茶具" href="product.html?id=26">
+        <div class="product-img"><img src="assets/products/y26.webp" alt="银蝶" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>银蝶</h3>
+            <span class="product-price">¥360<i>/套</i></span>
+          </div>
+          <p class="product-desc">苗族银饰镂空雕花、铃铛、蝴蝶</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="茶具" href="product.html?id=27">
+        <div class="product-img"><img src="assets/products/p01.webp" alt="环纹陶茶具套装" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>环纹陶茶具套装</h3>
+            <span class="product-price">¥278<i>/套</i></span>
+          </div>
+          <p class="product-desc">手工粗陶一壶四杯套装，壶身雕刻波浪纹饰，原生矿泥高温烧制。釉色沉稳内敛，粗陶透气养壶，握感舒适。适合茶室陈设与日常饮茶。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="茶具" href="product.html?id=28">
+        <div class="product-img"><img src="assets/products/p02.webp" alt="青裂叶陶茶盘套装" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>青裂叶陶茶盘套装</h3>
+            <span class="product-price">¥368<i>/套</i></span>
+          </div>
+          <p class="product-desc">整套包含花叶造型主茶盘与四枚水滴形小碟，手工塑形搭配湖蓝冰裂纹釉。开片纹路自然细碎，如同冰封湖面的裂痕，釉色由浅至深渐变，清新灵动。本土陶泥手工修坯成型，高温烧制形成独一无二的冰裂纹理。可作茶席托盘、点心碟，兼具实用功能与陶艺美学，是适合茶空间陈设、文旅送礼的手工文创。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="茶具" href="product.html?id=29">
+        <div class="product-img"><img src="assets/products/p03.webp" alt="旋澜纹蓝釉陶盘" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>旋澜纹蓝釉陶盘</h3>
+            <span class="product-price">¥198<i>/套</i></span>
+          </div>
+          <p class="product-desc">圆盘手工雕刻回旋水纹，外圈搭配民族卷草纹样，中心施以渐变湖蓝冰裂纹釉。釉色由外圈浅蓝向内过渡为深海青蓝，自然开片，每一件纹路独一无二。兼具民族图腾与自然漩涡意象。可作为茶承、果盘或陈设装饰盘，是融合贵州本土陶艺与现代釉色工艺的文创单品，适合茶室摆放、文旅礼品。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="茶具" href="product.html?id=30">
+        <div class="product-img"><img src="assets/products/p04.webp" alt="兽面长流陶茶具套装" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>兽面长流陶茶具套装</h3>
+            <span class="product-price">¥426<i>/套</i></span>
+          </div>
+          <p class="product-desc">整套一壶四杯，壶身雕刻古朴兽面纹样，搭配独特长流造型，器型张力十足。高温烧制形成自然棕黄窑变釉，色泽温润厚重，每一件窑变效果独一无二。杯体随型手捏，造型灵动不拘一格。粗陶胎体透气蓄温，能够柔和茶汤风味。作品融合古百越兽面图腾美学，把远古乡土文化融入现代茶器，既可日常品茗使用，也可作为文创展品、高端文旅伴手礼。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="茶具" href="product.html?id=31">
+        <div class="product-img"><img src="assets/products/p05.webp" alt="卷纹茶礼套装" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>卷纹茶礼套装</h3>
+            <span class="product-price">¥298<i>/套</i></span>
+          </div>
+          <p class="product-desc">手工粗陶全套茶具，含茶壶、壶承、储茶罐、三只品茗杯。全套器物雕刻同款回旋卷纹，暖黄釉温润复古，粗陶透气养壶。整套搭配齐全，泡茶、存茶、品饮一站式使用，兼具实用功能与手工艺术感，适合茶室布置与文创礼品。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="摆件" href="product.html?id=32">
+        <div class="product-img"><img src="assets/products/p06.webp" alt="云汀水岸瓶" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>云汀水岸瓶</h3>
+            <span class="product-price">¥168<i>/件</i></span>
+          </div>
+          <p class="product-desc">取云水汀岸的自然意境，手工拉坯塑成扁圆瓶身。釉色由湖蓝向浅青自然晕染过渡，层次柔和，宛若湖面云雾。原生矿泥高温烧制，器型敦实雅致。既可作为花器，容纳一枝一花；亦可单独陈列，装点茶席、书桌。将湖光山色凝于陶土之间，简约空灵，是富有自然气息的手工陶艺作品。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="摆件" href="product.html?id=33">
+        <div class="product-img"><img src="assets/products/p07.webp" alt="青釉环耳浮雕花瓶" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>青釉环耳浮雕花瓶</h3>
+            <span class="product-price">¥248<i>/件</i></span>
+          </div>
+          <p class="product-desc">器型圆融饱满，颈侧双环为饰，瓶身镌刻连绵藻草浮雕。通体青釉流淌渐变，冰裂纹理遍布釉面，一器一色，每件都是独一无二。既可插置花枝，装点茶室厅堂；也可独立陈列，以陶为载体，演绎草木流转的东方意境，是兼具观赏价值与文化内涵的手工陶艺作品。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="茶具" href="product.html?id=34">
+        <div class="product-img"><img src="assets/products/p08.webp" alt="云涡香叙陶组" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>云涡香叙陶组</h3>
+            <span class="product-price">¥368<i>/套</i></span>
+          </div>
+          <p class="product-desc">整套包含镂空浮雕香薰筒、月牙造型摆件与两只刻纹品茗杯。整体为沉稳棕褐色窑变釉。香薰筒表面雕刻回旋卷纹并做镂空处理，点燃香料时烟气可从孔洞缓缓散出；月牙摆件造型凝练古朴；品茗杯外壁刻有肌理纹饰。整套器物风格统一，将香道、茶道与传统民族卷草纹样融为一体。粗陶胎体质感厚重，兼具焚香、品茗、陈设多重功能，是融合传统香茶文化的手工陶艺文创，适合茶空间陈设、赛事参展与高端文旅礼品。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="茶具" href="product.html?id=35">
+        <div class="product-img"><img src="assets/products/p09.webp" alt="卷草纹提梁陶茶具套装" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>卷草纹提梁陶茶具套装</h3>
+            <span class="product-price">¥368<i>/套</i></span>
+          </div>
+          <p class="product-desc">整套为一壶四杯，采用本土富硒陶泥手工雕琢而成。提梁选用天然竹制，壶盖塑蝴蝶为钮，壶身与杯体通体雕刻连续卷草纹样，施以清新湖青釉，浮雕纹路立体饱满。粗陶胎体透气蓄温，利于激发茶香。整套器物纹样统一，竹制提梁与陶质壶身刚柔相济，将蝶纹、卷草等传统民族纹样融入现代茶器设计。兼具品茗实用价值与陶艺观赏价值，适合茶席陈设、赛事参展，是极具特色的文旅文创礼品。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="茶具" href="product.html?id=36">
+        <div class="product-img"><img src="assets/products/p10.webp" alt="玄曜异形陶茶器" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>玄曜异形陶茶器</h3>
+            <span class="product-price">¥378<i>/套</i></span>
+          </div>
+          <p class="product-desc">以极简现代审美塑造整套茶器，一茶壶配六只侧把分茶杯。高温烧制金属黑釉，釉面幽亮如玄铁。茶壶底部呈三角支撑造型，器型充满雕塑感，配套杯体形态呼应，线条流畅。器型不拘泥于传统制式，将雕塑美学融入茶事，可用于分茶品饮，也可作为艺术摆件陈列，是兼具实用与先锋艺术感的陶艺作品。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="茶具" href="product.html?id=37">
+        <div class="product-img"><img src="assets/products/p11.webp" alt="游鱼陶茶套组" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>游鱼陶茶套组</h3>
+            <span class="product-price">¥338<i>/套</i></span>
+          </div>
+          <p class="product-desc">整套包含鱼形茶壶、鱼纹茶盘与四只水滴形品杯。陶泥高温烧制，棕褐色自然釉面，壶身雕刻鱼鳞纹样，整体造型以游鱼为核心主题。茶盘随型雕刻，末端饰小鱼造型，品杯为水滴形态，与鱼壶意境呼应。整套造型浑然一体，仿生设计趣味十足，陶胎蓄温稳定，满足泡茶品饮的实用需求。作品将鱼的吉祥意象融入茶器设计，兼具实用功能与自然美学，适合展厅陈列、茶室布置以及文创礼品。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="摆件" href="product.html?id=38">
+        <div class="product-img"><img src="assets/products/p12.webp" alt="叶影灵猫陶塑摆件" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>叶影灵猫陶塑摆件</h3>
+            <span class="product-price">¥218<i>/套</i></span>
+          </div>
+          <p class="product-desc">手工捏塑成型，陶泥高温烧制。作品将猫咪造型与舒展叶片融为一体，猫咪隐于层叠的叶片之间，线条灵动飘逸。整体施青绿色釉，叶尖晕染棕红渐变，釉面光泽温润。造型虚实相生，动物与植物意象相互交融，兼具雕塑艺术感与自然气息，可作为桌面陈设摆件，适合展厅展示、空间软装与文创礼品。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="摆件" href="product.html?id=39">
+        <div class="product-img"><img src="assets/products/p13.webp" alt="傩面彩釉陶制笔筒" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>傩面彩釉陶制笔筒</h3>
+            <span class="product-price">¥548<i>/套</i></span>
+          </div>
+          <p class="product-desc">整套四只笔筒，以传统傩戏面具为造型原型，陶泥高温烧制，分别施绿、青、红蓝渐变等不同彩釉。面部纹饰、冠饰与耳翼细节立体浮雕，将民俗面具造型与文具笔筒功能结合。器物兼顾收纳笔具的实用性与民族文化展示价值，釉色丰富，造型辨识度高，适合桌面陈设、展厅文创展品，可单件使用也可成套陈列。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="摆件" href="product.html?id=40">
+        <div class="product-img"><img src="assets/products/p14.webp" alt="古币陶碗" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>古币陶碗</h3>
+            <span class="product-price">¥268<i>/件</i></span>
+          </div>
+          <p class="product-desc">陶泥高温烧制，碗沿由连续方孔圆钱造型拼接构成，整体采用镂空工艺。釉色由青蓝向红褐渐变，层次丰富。以古钱币为设计元素，钱币轮廓层层围合形成碗体，镂空结构通透精巧。可作为收纳碗、装饰花器，寓意聚财纳福，兼具装饰美感与文化寓意，适合展厅陈列、桌面软装及文创礼品。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="摆件" href="product.html?id=41">
+        <div class="product-img"><img src="assets/products/p15.webp" alt="翠羽流蓝陶花器" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>翠羽流蓝陶花器</h3>
+            <span class="product-price">¥2198<i>/件</i></span>
+          </div>
+          <p class="product-desc">陶泥高温烧制，瓶身上半部分手工浮雕羽翼与卷涡纹样，线条细密流畅，下半部分为纯色亮面蓝釉。釉色由翠绿平稳过渡至深蓝，色彩层次鲜明。浮雕纹饰富有立体感，将羽纹、云卷元素融合，可作为插花器，兼具装饰性与实用性，适合展厅陈列、室内软装与文创展品。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="摆件" href="product.html?id=42">
+        <div class="product-img"><img src="assets/products/p16.webp" alt="鸾羽逐澜陶花器" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>鸾羽逐澜陶花器</h3>
+            <span class="product-price">¥4658<i>/套</i></span>
+          </div>
+          <p class="product-desc">以凤凰羽翼为创作母题，塑造三件成套花器。瓶体浮雕层层羽纹，卷涡线条婉转舒展，如凤翼轻扬。高温烧制形成青到蓝的自然渐变釉色，浮雕肌理与光滑釉面对比鲜明。三件作品形态呼应又各具变化，可组合陈设，也可单独插花，借凤羽意象传递吉祥美好的文化内涵，是传统纹样与现代陶艺融合之作。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="摆件" href="product.html?id=43">
+        <div class="product-img"><img src="assets/products/p17.webp" alt="碧池游鱼陶饰盘" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>碧池游鱼陶饰盘</h3>
+            <span class="product-price">¥228<i>/件</i></span>
+          </div>
+          <p class="product-desc">陶泥高温烧制，盘口保留自然捏塑的荷叶波浪边缘，盘面浮雕荷叶与环绕游动的小鱼。釉色由中心亮蓝向外过渡至青绿色，盘沿晕染深褐，带有自然冰裂纹理。以荷塘游鱼为创作主题，手工肌理与窑变效果赋予作品独特性，可作为装饰摆盘，寓意年年有余，适合展厅陈列、桌面软装与文创展品。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="摆件" href="product.html?id=44">
+        <div class="product-img"><img src="assets/products/p18.webp" alt="灵兽摆件" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>灵兽摆件</h3>
+            <span class="product-price">¥568<i>/组</i></span>
+          </div>
+          <p class="product-desc">整套共四件香薰摆件，提取古夜郎神话瑞兽形象进行卡通化再设计，造型分别为牛、兔、猫、龙。器物腹部镂空，可放置香粒、香薰，兼具香道功能与摆件属性。陶泥高温烧制，采用绿蓝窑变彩釉，釉色灵动温润。将夜郎古图腾与现代潮玩香薰结合，传统地域文化适配当代年轻消费群体，适合展厅文创展示、桌面陈设、文旅伴手礼。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="摆件" href="product.html?id=45">
+        <div class="product-img"><img src="assets/products/p19.webp" alt="花卉编纹陶钵" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>花卉编纹陶钵</h3>
+            <span class="product-price">¥168<i>/件</i></span>
+          </div>
+          <p class="product-desc">采用泥条盘筑工艺成型，器身模拟草编编织肌理，外壁堆塑立体花卉纹样，底部辅以草叶造型。陶泥高温烧制，呈现质朴棕褐窑变质感。作品借鉴西南民间竹草编织技艺，将花草元素与盘筑陶艺结合，可作为花器，乡土自然气息浓厚，适合展厅陈列、民宿软装、文创展品。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="摆件" href="product.html?id=46">
+        <div class="product-img"><img src="assets/products/p20.webp" alt="荷纹绿釉花瓶" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>荷纹绿釉花瓶</h3>
+            <span class="product-price">¥168<i>/件</i></span>
+          </div>
+          <p class="product-desc">手工堆塑成型，罐身立体塑造荷花与荷叶，罐口环绕一圈小花装饰。陶泥高温烧制，通体绿釉并带有冰裂纹理，底部自然垂挂蓝色彩釉，窑变效果灵动。以荷塘荷花为主题，浮雕层次饱满，小巧圆润，可作为花器、收纳罐，适合展厅陈列、桌面软装与文旅文创产品。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="tutao" data-sub="" href="product.html?id=47">
+        <div class="product-img"><img src="assets/products/t01.webp" alt="竹韵砂陶壶" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>竹韵砂陶壶</h3>
+            <span class="product-price">¥180<i>/个</i></span>
+          </div>
+          <p class="product-desc">取织金本地白胶泥掺无烟煤粉制坯，粗泥为骨、细泥为肉，慢轮手工拍打成型。壶面镌刻劲挺竹纹，竹影清雅，寓意君子高洁。出窑趁热投入木屑熏烧，碳微粒渗入胎体，呈灰黑泛银之色，砂质肌理温润古朴。器型圆润端庄，压盖贴合严密，出水流畅，握持趁手。砂胎吸热散热慢、传热均匀，沏茶蓄香保温，茶席陈设与品茗实用两相宜。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="tutao" data-sub="" href="product.html?id=48">
+        <div class="product-img"><img src="assets/products/t02.webp" alt="砂陶茶具套装" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>砂陶茶具套装</h3>
+            <span class="product-price">¥300<i>/套</i></span>
+          </div>
+          <p class="product-desc">贵州织金沙陶茶具套装，含一壶、两杯及茶漏。沿用本地白胶泥调煤粉的传统配比，经筛土、打砂、和泥等数十道工序手工制成。杯身刻绘蝉纹与竹节，壶钮作枝蔓造型，出窑熏烧后通体灰黑、隐现铅白光泽。整套器具协调统一，砂胎透气蓄热，沏茶汤感更醇厚，适合茶席陈设与日常品茗。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="tutao" data-sub="" href="product.html?id=49">
+        <div class="product-img"><img src="assets/products/t03.webp" alt="砂陶茶壶组合" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>砂陶茶壶组合</h3>
+            <span class="product-price">¥800<i>/套</i></span>
+          </div>
+          <p class="product-desc">贵州织金沙陶茶壶组合，汇集提梁、石瓢、西施、井栏等多款经典器型。均采用本地白胶泥掺无烟煤粉制坯，慢轮配双层陶模手工成型，出窑木屑熏烧，胎色乌黑发亮、隐现银白金属光，质地素雅古朴。壶身多刻诗文装饰。砂质胎体密度高、耐高温，保温蓄热尤为出色，是一组风格统一的砂陶茶器合集。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="tutao" data-sub="" href="product.html?id=50">
+        <div class="product-img"><img src="assets/products/t04.webp" alt="吉纹浮雕砂陶壶" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>吉纹浮雕砂陶壶</h3>
+            <span class="product-price">¥220<i>/个</i></span>
+          </div>
+          <p class="product-desc">取织金本地白胶泥手工制坯，壶身立体浮雕龙凤纹样，纹饰古朴精致，寓意吉祥顺遂。地炉高温煅烧后趁热木屑熏烧，通体灰黑温润、泛出银白光泽，保留砂陶特有的质朴肌理。壶型周正，出水流畅断水利落。砂胎结构稳定、传热均匀，沏茶茶味尤佳。配套同色品茗杯，一壶一杯成套雅致实用，既是日常饮茶茶器，也是承载贵州织金沙陶非遗技艺的工艺藏品。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="tutao" data-sub="" href="product.html?id=51">
+        <div class="product-img"><img src="assets/products/d01.webp" alt="灰砂堆塑扁壶" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>灰砂堆塑扁壶</h3>
+            <span class="product-price">¥300<i>/把</i></span>
+          </div>
+          <p class="product-desc">织金砂泥全手工，器身通饰夔龙纹堆塑，桥形竹节钮，熏烧后呈青灰色调，古意浑厚</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="tutao" data-sub="" href="product.html?id=52">
+        <div class="product-img"><img src="assets/products/d02.webp" alt="砂陶堆花梅枝石瓢" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>砂陶堆花梅枝石瓢</h3>
+            <span class="product-price">¥250<i>/把</i></span>
+          </div>
+          <p class="product-desc">织金砂泥全手工，通体堆塑梅枝纹，疏影横斜，堆花工艺立体传神，砂胎灰黑泛银</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="tutao" data-sub="" href="product.html?id=53">
+        <div class="product-img"><img src="assets/products/d03.webp" alt="归朴茶套" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>归朴茶套</h3>
+            <span class="product-price">¥307<i>/套</i></span>
+          </div>
+          <p class="product-desc">原生砂陶手拉旋纹，木屑熏烧后色呈灰黑，釉色古拙，简约实用的双人茶器，砂胎蓄热保温</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="tutao" data-sub="" href="product.html?id=54">
+        <div class="product-img"><img src="assets/products/d04.webp" alt="灰砂柱础壶" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>灰砂柱础壶</h3>
+            <span class="product-price">¥300<i>/把</i></span>
+          </div>
+          <p class="product-desc">织金砂泥全手工，柱础式壶身，彩书铭文装饰，金石气足，砂质肌理粗中见细</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="tutao" data-sub="" href="product.html?id=55">
+        <div class="product-img"><img src="assets/products/d05.webp" alt="调砂葫芦钮壶" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>调砂葫芦钮壶</h3>
+            <span class="product-price">¥287<i>/把</i></span>
+          </div>
+          <p class="product-desc">砂泥调砂全手工，葫芦钮别致，壶身刻绘书法并钤红印，拙中见巧，胎色灰黑含砂</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="tutao" data-sub="" href="product.html?id=56">
+        <div class="product-img"><img src="assets/products/d06.webp" alt="银砂三足壶" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>银砂三足壶</h3>
+            <span class="product-price">¥140<i>/把</i></span>
+          </div>
+          <p class="product-desc">浅色砂泥调砂全手工，三足鼎式，壶身刻绘竹枝栖禽，明式韵味，熏烧后隐现银白光泽</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="tutao" data-sub="" href="product.html?id=57">
+        <div class="product-img"><img src="assets/products/d07.webp" alt="调砂直筒壶" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>调砂直筒壶</h3>
+            <span class="product-price">¥200<i>/把</i></span>
+          </div>
+          <p class="product-desc">铁砂调砂泥古法裸烧，直筒井栏式，火痕肌理自然，粗犷古拙，砂胎透气蓄热</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="tutao" data-sub="" href="product.html?id=58">
+        <div class="product-img"><img src="assets/products/d08.webp" alt="赭砂贴塑井栏壶" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>赭砂贴塑井栏壶</h3>
+            <span class="product-price">¥152<i>/把</i></span>
+          </div>
+          <p class="product-desc">红棕砂泥全手工，井栏式壶身贴塑骏马纹，桥形提梁钮，窑变呈暖褐色调</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="tutao" data-sub="" href="product.html?id=59">
+        <div class="product-img"><img src="assets/products/d09.webp" alt="青灰砂六方壶" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>青灰砂六方壶</h3>
+            <span class="product-price">¥370<i>/把</i></span>
+          </div>
+          <p class="product-desc">青灰砂泥全手工六方镶接成型，壶身通刻铭文，方中寓圆，砂质挺括</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="tutao" data-sub="" href="product.html?id=60">
+        <div class="product-img"><img src="assets/products/d10.webp" alt="砂陶贴塑骏马井栏壶" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>砂陶贴塑骏马井栏壶</h3>
+            <span class="product-price">¥360<i>/把</i></span>
+          </div>
+          <p class="product-desc">织金砂泥全手工，井栏式壶身贴塑骏马纹，与赭砂款成对收藏佳选</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="tutao" data-sub="" href="product.html?id=61">
+        <div class="product-img"><img src="assets/products/d11.webp" alt="暖砂四方抽角壶" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>暖砂四方抽角壶</h3>
+            <span class="product-price">¥350<i>/把</i></span>
+          </div>
+          <p class="product-desc">暖灰砂泥全手工，四方抽角镶接，泥绘装饰，器型挺括，砂胎匀净</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="tutao" data-sub="" href="product.html?id=62">
+        <div class="product-img"><img src="assets/products/d12.webp" alt="砂陶竹节壶" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>砂陶竹节壶</h3>
+            <span class="product-price">¥220<i>/把</i></span>
+          </div>
+          <p class="product-desc">织金砂泥全手工，竹节钮、竹节把、竹节嘴一气呵成，清雅可爱，灰黑泛银</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="tutao" data-sub="" href="product.html?id=63">
+        <div class="product-img"><img src="assets/products/d13.webp" alt="赭砂圆珠壶" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>赭砂圆珠壶</h3>
+            <span class="product-price">¥207<i>/把</i></span>
+          </div>
+          <p class="product-desc">赭红砂泥全手工，圆珠式壶身，刻绘隶书“万事皆缘”，圆润亲和，窑变呈暖红调</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="tutao" data-sub="" href="product.html?id=64">
+        <div class="product-img"><img src="assets/products/d14.webp" alt="暖砂光素石瓢" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>暖砂光素石瓢</h3>
+            <span class="product-price">¥290<i>/把</i></span>
+          </div>
+          <p class="product-desc">暖灰砂泥全手工，光素石瓢式，短直流，出水爽利，素面见功，砂质肌理自然</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="tutao" data-sub="" href="product.html?id=65">
+        <div class="product-img"><img src="assets/products/d15.webp" alt="调砂刻字石瓢" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>调砂刻字石瓢</h3>
+            <span class="product-price">¥200<i>/把</i></span>
+          </div>
+          <p class="product-desc">红棕调砂泥全手工，石瓢式，壶身刻行书“厚德载物”，砂胎古朴耐看</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="tutao" data-sub="" href="product.html?id=66">
+        <div class="product-img"><img src="assets/products/d16.webp" alt="青灰砂刻竹石瓢" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>青灰砂刻竹石瓢</h3>
+            <span class="product-price">¥112<i>/把</i></span>
+          </div>
+          <p class="product-desc">青灰砂泥全手工，石瓢式通体刻绘竹枝，桥钮利落，熏烧后呈银灰色泽</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="tutao" data-sub="" href="product.html?id=67">
+        <div class="product-img"><img src="assets/products/d17.webp" alt="金砂君德壶" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>金砂君德壶</h3>
+            <span class="product-price">¥180<i>/把</i></span>
+          </div>
+          <p class="product-desc">暖黄砂泥全手工，君德式梨形壶，油润宝光，小品把玩之选，砂质细腻</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="tutao" data-sub="" href="product.html?id=68">
+        <div class="product-img"><img src="assets/products/d18.webp" alt="灰砂贴叶莲子壶" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>灰砂贴叶莲子壶</h3>
+            <span class="product-price">¥104<i>/把</i></span>
+          </div>
+          <p class="product-desc">深灰砂泥全手工，莲子式，盖面与壶身贴塑竹叶，含蓄温润，胎色沉稳</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="tutao" data-sub="" href="product.html?id=69">
+        <div class="product-img"><img src="assets/products/d19.webp" alt="芝麻砂莲子壶" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>芝麻砂莲子壶</h3>
+            <span class="product-price">¥124<i>/把</i></span>
+          </div>
+          <p class="product-desc">芝麻调砂泥全手工，莲子式光素器，砂粒点点如栗皮，古朴耐看</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="摆件" href="product.html?id=70">
+        <div class="product-img"><img src="assets/products/z01.webp" alt="山海经怪兽" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>山海经怪兽</h3>
+            <span class="product-price">¥388<i>/件</i></span>
+          </div>
+          <p class="product-desc">以孔雀绿釉演绎《山海经》神兽意象，釉色由深翠渐变至孔雀蓝，如山林雾气流动、深海磷光闪烁，浓淡层次间尽显神兽的生态之美。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="摆件" href="product.html?id=71">
+        <div class="product-img"><img src="assets/products/z02.webp" alt="山海经怪兽" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>山海经怪兽</h3>
+            <span class="product-price">¥388<i>/件</i></span>
+          </div>
+          <p class="product-desc">以孔雀绿釉演绎《山海经》神兽意象，釉色由深翠渐变至孔雀蓝，如山林雾气流动、深海磷光闪烁，浓淡层次间尽显神兽的生态之美。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="摆件" href="product.html?id=72">
+        <div class="product-img"><img src="assets/products/z03.webp" alt="山海经怪兽" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>山海经怪兽</h3>
+            <span class="product-price">¥388<i>/件</i></span>
+          </div>
+          <p class="product-desc">以孔雀绿釉演绎《山海经》神兽意象，釉色由深翠渐变至孔雀蓝，如山林雾气流动、深海磷光闪烁，浓淡层次间尽显神兽的生态之美。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="摆件" href="product.html?id=73">
+        <div class="product-img"><img src="assets/products/z04.webp" alt="山海经怪兽" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>山海经怪兽</h3>
+            <span class="product-price">¥388<i>/件</i></span>
+          </div>
+          <p class="product-desc">以孔雀绿釉演绎《山海经》神兽意象，釉色由深翠渐变至孔雀蓝，如山林雾气流动、深海磷光闪烁，浓淡层次间尽显神兽的生态之美。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="摆件" href="product.html?id=74">
+        <div class="product-img"><img src="assets/products/z05.webp" alt="山海经怪兽" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>山海经怪兽</h3>
+            <span class="product-price">¥388<i>/件</i></span>
+          </div>
+          <p class="product-desc">以孔雀绿釉演绎《山海经》神兽意象，釉色由深翠渐变至孔雀蓝，如山林雾气流动、深海磷光闪烁，浓淡层次间尽显神兽的生态之美。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="摆件" href="product.html?id=75">
+        <div class="product-img"><img src="assets/products/z06.webp" alt="山海经怪兽" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>山海经怪兽</h3>
+            <span class="product-price">¥388<i>/件</i></span>
+          </div>
+          <p class="product-desc">以孔雀绿釉演绎《山海经》神兽意象，釉色由深翠渐变至孔雀蓝，如山林雾气流动、深海磷光闪烁，浓淡层次间尽显神兽的生态之美。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="摆件" href="product.html?id=76">
+        <div class="product-img"><img src="assets/products/z07.webp" alt="瓦猫" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>瓦猫</h3>
+            <span class="product-price">¥360<i>/件</i></span>
+          </div>
+          <p class="product-desc">源自西南民居屋脊神兽，承载“镇宅辟邪、纳福安宅”的千年民俗信仰。以青釉为肤、瓦猫为魂，让古老图腾在当代语境中焕然重生。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="摆件" href="product.html?id=77">
+        <div class="product-img"><img src="assets/products/z08.webp" alt="瓦猫" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>瓦猫</h3>
+            <span class="product-price">¥360<i>/件</i></span>
+          </div>
+          <p class="product-desc">源自西南民居屋脊神兽，承载“镇宅辟邪、纳福安宅”的千年民俗信仰。以青釉为肤、瓦猫为魂，让古老图腾在当代语境中焕然重生。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="摆件" href="product.html?id=78">
+        <div class="product-img"><img src="assets/products/z09.webp" alt="树叶盘" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>树叶盘</h3>
+            <span class="product-price">¥88<i>/件</i></span>
+          </div>
+          <p class="product-desc">突破传统圆盘的对称美学，叶尖微翘、叶缘自然卷曲，叶脉以雕刻工艺呈现，既增强视觉张力，又形成实用的防滑纹理。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="摆件" href="product.html?id=79">
+        <div class="product-img"><img src="assets/products/z10.webp" alt="树叶盘" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>树叶盘</h3>
+            <span class="product-price">¥80<i>/件</i></span>
+          </div>
+          <p class="product-desc">孔雀绿釉象征吉祥与生命力，树叶寓意生生不息；可置于案头作摆件，亦可作茶盘、果盘，让自然之美融入日常。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="摆件" href="product.html?id=80">
+        <div class="product-img"><img src="assets/products/z11.webp" alt="十二生肖马嘘嘘" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>十二生肖马嘘嘘</h3>
+            <span class="product-price">¥30<i>/件</i></span>
+          </div>
+          <p class="product-desc">孔雀蓝釉色漫过十二生肖的轮廓，陶制口哨以“声韵载道、色传文脉”为核心理念，气流穿过孔洞奏响清脆鸣响，让千年生肖文化焕发新生。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="摆件" href="product.html?id=81">
+        <div class="product-img"><img src="assets/products/z12.webp" alt="手捏福兽" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>手捏福兽</h3>
+            <span class="product-price">¥128<i>/件</i></span>
+          </div>
+          <p class="product-desc">传统吉祥福兽形象，全手捏塑形，温润触感在触摸间传递“被守护”的心理暗示，是可随身携带的幸运符。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="摆件" href="product.html?id=82">
+        <div class="product-img"><img src="assets/products/z13.webp" alt="花瓣香插" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>花瓣香插</h3>
+            <span class="product-price">¥68<i>/件</i></span>
+          </div>
+          <p class="product-desc">摒弃模具化生产，全手工捏塑，花瓣“似规整而暗藏随性”，边缘卷曲、肌理起伏皆保留手作的力度与呼吸感。</p>
+        </div>
+      </a>
+                  <a class="product-card" data-cat="yazhou" data-sub="水杯" href="product.html?id=85">
+        <div class="product-img"><img src="assets/products/z16.webp" alt="办公杯" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>办公杯</h3>
+            <span class="product-price">¥99<i>/件</i></span>
+          </div>
+          <p class="product-desc">孔雀蓝釉办公杯，以“日常器物的美学升级”为初衷，为高压办公环境注入一丝柔软与从容。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="水杯" href="product.html?id=86">
+        <div class="product-img"><img src="assets/products/z17.webp" alt="奶油马克杯" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>奶油马克杯</h3>
+            <span class="product-price">¥129<i>/件</i></span>
+          </div>
+          <p class="product-desc">志野奶油釉马克杯，植根于日本侘寂美学与现代生活美学的交融，以“不完美中的完美”为核心，温润柔和。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="水杯" href="product.html?id=87">
+        <div class="product-img"><img src="assets/products/z18.webp" alt="生肖杯" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>生肖杯</h3>
+            <span class="product-price">¥99<i>/件</i></span>
+          </div>
+          <p class="product-desc">孔雀蓝十二生肖办公杯，让东方色彩美学融入职场日常，以生肖符号为桥梁，让千年民俗智慧成为当代人的精神陪伴。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="水杯" href="product.html?id=88">
+        <div class="product-img"><img src="assets/products/z19.webp" alt="孔雀蓝钟鼓水杯" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>孔雀蓝钟鼓水杯</h3>
+            <span class="product-price">¥188<i>/件</i></span>
+          </div>
+          <p class="product-desc">以“钟鼓”为形，承载千年礼乐文明的厚重；以孔雀蓝为魂，传递自然与艺术交融的灵动，打破传统元素的刻板印象。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="水杯" href="product.html?id=89">
+        <div class="product-img"><img src="assets/products/z20.webp" alt="跳刀纹水杯" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>跳刀纹水杯</h3>
+            <span class="product-price">¥128<i>/件</i></span>
+          </div>
+          <p class="product-desc">手工跳刀刻纹与青绿窑变釉相映成趣，手工制作的细微差异让每只水杯都有自己独特的“性格”，久用成忆。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="水杯" href="product.html?id=90">
+        <div class="product-img"><img src="assets/products/z21.webp" alt="音符办公杯" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>音符办公杯</h3>
+            <span class="product-price">¥168<i>/件</i></span>
+          </div>
+          <p class="product-desc">环形卷曲把手如跳跃的音符，孔雀蓝釉明快灵动，以“微观美学”重构办公器物的价值，专注色彩、符号与功能的平衡。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="水杯" href="product.html?id=91">
+        <div class="product-img"><img src="assets/products/z22.webp" alt="拼色办公杯" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>拼色办公杯</h3>
+            <span class="product-price">¥168<i>/件</i></span>
+          </div>
+          <p class="product-desc">双色釉面分界设计，是东方哲学“和而不同”的具象化：利落的水平切割象征理性秩序，自然的弧线过渡暗合“道法自然”的松弛感。</p>
+        </div>
+      </a>
+          <a class="product-card" data-cat="yazhou" data-sub="饰品" href="product.html?id=92">
+        <div class="product-img"><img src="assets/products/j01.webp" alt="青蝶木语项链" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>青蝶木语项链</h3>
+            <span class="product-price">¥98<i>/件</i></span>
+          </div>
+          <p class="product-desc">手绘青釉蝴蝶牌坠，双翼以刻线勾勒蝶纹，配天然木质串珠与手编彩绳，垂落的珠串随步摇曳。蝴蝶寓意破茧新生，佩戴灵动又富有民族气息。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="饰品" href="product.html?id=93">
+        <div class="product-img"><img src="assets/products/j02.webp" alt="浮雕圆牌项链" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>浮雕圆牌项链</h3>
+            <span class="product-price">¥88<i>/件</i></span>
+          </div>
+          <p class="product-desc">圆形牌坠以手工浮雕出繁密的叶纹，孔雀蓝釉在凹凸之间浓淡流转。搭配黄蓝手编绳与木质隔珠，古朴中透着灵气，日常百搭。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="饰品" href="product.html?id=94">
+        <div class="product-img"><img src="assets/products/j03.webp" alt="银蝶望月项链" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>银蝶望月项链</h3>
+            <span class="product-price">¥128<i>/件</i></span>
+          </div>
+          <p class="product-desc">蓝紫窑变弯月牌坠与錾花银质蝶饰相拥，坠两枚小银铃，行走间铃声轻响。月与蝶相映成趣，是整套饰品中最有故事感的一件。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="饰品" href="product.html?id=95">
+        <div class="product-img"><img src="assets/products/j04.webp" alt="冰裂青蝶项链" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>冰裂青蝶项链</h3>
+            <span class="product-price">¥108<i>/件</i></span>
+          </div>
+          <p class="product-desc">蝴蝶牌坠施青绿冰裂釉，开片纹路细碎如春水解冻，配彩珠流苏手编绳。每一件冰裂纹路都独一无二，戴久釉色愈发温润。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="饰品" href="product.html?id=96">
+        <div class="product-img"><img src="assets/products/j05.webp" alt="银翼蝶铃项链" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>银翼蝶铃项链</h3>
+            <span class="product-price">¥118<i>/件</i></span>
+          </div>
+          <p class="product-desc">镂空银翼落于青釉蝶背，翼下悬双铃。陶的温润与银的冷冽相互映衬，静态是胸前的画，动态是一串轻响。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="饰品" href="product.html?id=97">
+        <div class="product-img"><img src="assets/products/j06.webp" alt="漩纹图腾项链" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>漩纹图腾项链</h3>
+            <span class="product-price">¥88<i>/件</i></span>
+          </div>
+          <p class="product-desc">牌坠取民族图腾中的漩涡纹样，蓝釉随手绘笔触盘旋而转，如水涡亦如星云。造型小巧敦厚，是极简穿搭里的一抹亮色。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="饰品" href="product.html?id=98">
+        <div class="product-img"><img src="assets/products/j07.webp" alt="叶脉垂露项链" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>叶脉垂露项链</h3>
+            <span class="product-price">¥78<i>/件</i></span>
+          </div>
+          <p class="product-desc">水滴形牌坠浮雕层层叶脉，湖蓝釉在脉络间由深及浅晕染，宛如晨露凝于叶尖。配黄绿手编绳与玉色小珠，清雅自然。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="饰品" href="product.html?id=99">
+        <div class="product-img"><img src="assets/products/j08.webp" alt="素蝶项链" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>素蝶项链</h3>
+            <span class="product-price">¥68<i>/件</i></span>
+          </div>
+          <p class="product-desc">最简洁的一只蝴蝶，青釉开片，不着纹饰，只留陶土与釉色本来的样子。适合叠戴或日常通勤，是入门牙舟陶饰品的首选。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="饰品" href="product.html?id=100">
+        <div class="product-img"><img src="assets/products/j09.webp" alt="紫烟蝶影项链" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>紫烟蝶影项链</h3>
+            <span class="product-price">¥108<i>/件</i></span>
+          </div>
+          <p class="product-desc">蝶翼晕染紫白窑变釉，如暮色烟霞。翼下悬錾花银坠与铃铛，一举一动皆有回响。紫蝶寓意好运翩然而至。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="饰品" href="product.html?id=101">
+        <div class="product-img"><img src="assets/products/j10.webp" alt="日轮圆牌项链" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>日轮圆牌项链</h3>
+            <span class="product-price">¥78<i>/件</i></span>
+          </div>
+          <p class="product-desc">圆牌以放射状刀刻纹摹拟日光，湖蓝釉积于刻痕深处，明暗之间如日轮旋转。配棕色编绳与象牙白隔珠，质朴耐看。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="饰品" href="product.html?id=102">
+        <div class="product-img"><img src="assets/products/j11.webp" alt="青岚蝶影项链" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>青岚蝶影项链</h3>
+            <span class="product-price">¥98<i>/件</i></span>
+          </div>
+          <p class="product-desc">蝶翼以蓝白晕染出远山黛色，如青岚过隙。手编蓝白绳呼应釉色渐变，木珠收尾，整体轻盈，衬肤色也衬白衣。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="饰品" href="product.html?id=103">
+        <div class="product-img"><img src="assets/products/j12.webp" alt="浪花祥云项链" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>浪花祥云项链</h3>
+            <span class="product-price">¥98<i>/件</i></span>
+          </div>
+          <p class="product-desc">牌坠塑传统浪花卷云纹，深浅蓝釉层层积釉，如海浪翻卷、祥云舒展。造型饱满立体，是民族纹样与现代饰品融合之作。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="yazhou" data-sub="饰品" href="product.html?id=104">
+        <div class="product-img"><img src="assets/products/j13.webp" alt="羽蝶胸针四件套" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>羽蝶胸针四件套</h3>
+            <span class="product-price">¥128<i>/件</i></span>
+          </div>
+          <p class="product-desc">一套四枚手塑胸针：雀羽、鱼身、蝶翼、卷云，皆以青花点彩。可成组佩戴于衣襟、帽檐或帆布包上，也可拆开与友人分戴。</p>
+        </div>
+      </a>
+<a class="product-card" data-cat="yazhou" data-sub="饰品" href="product.html?id=83">
+        <div class="product-img"><img src="assets/products/z14.webp" alt="陶瓷手串" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>彩陶多宝手链</h3>
+            <span class="product-price">¥68<i>/件</i></span>
+          </div>
+          <p class="product-desc">多串陶珠手链一次拥有：青、赭、黛、米各色陶珠随机串联，珠面保留手作肌理。可叠戴亦可单戴，与棉麻衣衫最是相衬。</p>
+        </div>
+      </a>
+<a class="product-card" data-cat="yazhou" data-sub="饰品" href="product.html?id=84">
+        <div class="product-img"><img src="assets/products/z15.webp" alt="陶瓷项链" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>陶花缀语项链</h3>
+            <span class="product-price">¥98<i>/件</i></span>
+          </div>
+          <p class="product-desc">长款项链以陶花、陶珠与仿银配珠穿插串联，蓝黄釉色错落有致。可绕两圈作双层链，也可垂挂单戴，民族气息十足。</p>
+        </div>
+      </a>
+      <div class="jewelry-showcase" id="jewelryShowcase" data-showsub="饰品">
+        <div class="showcase-photos">
+          <figure><img src="assets/products/expo2.webp" alt="团队参展 2025 北京（秋季）国际璀璨珠宝展览会" loading="lazy" /></figure>
+          <figure><img src="assets/products/expo1.webp" alt="展会现场陈列的牙舟陶饰品" loading="lazy" /></figure>
+        </div>
+        <div class="showcase-text">
+          <span class="showcase-tag">泥料足迹 · 文化振兴</span>
+          <h3>泥韵生辉，亮相北京国际璀璨珠宝展览会</h3>
+          <p>2025 年 8 月，我们团队携以自主泥料制作的陶艺饰品，参展 2025 北京（秋季）国际璀璨珠宝展览会「文化振兴」板块。以泥为纸、以釉为彩，让源自牙舟的古陶技艺走上当代珠宝舞台，与来自各地的观展者共话传统手艺的新生，收获广泛关注与好评。</p>
+        </div>
+      </div>
+      <a class="product-card" data-cat="taotao" data-sub="摆件" href="product.html?id=105">
+        <div class="product-img"><img src="assets/products/tt01.webp" alt="绿釉龙凤纹盖罐" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>绿釉龙凤纹盖罐</h3>
+            <span class="product-price">¥128<i>/个</i></span>
+          </div>
+          <p class="product-desc">手工拉坯成型，罐身满工浮雕龙凤纹与团花卷草，刀法圆熟、层次分明。通体施黄绿釉，釉面温润透亮，窑火之下偶见细密开片。带盖可存茶储物，配同色陶承即成茶席陈设。取「龙凤呈祥」之意，胎体饱满端庄，是兼具实用与吉祥寓意的贵州土陶器物。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="taotao" data-sub="茶具" href="product.html?id=106">
+        <div class="product-img"><img src="assets/products/tt02.webp" alt="鱼化龙纹执壶" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>鱼化龙纹执壶</h3>
+            <span class="product-price">¥118<i>/套</i></span>
+          </div>
+          <p class="product-desc">壶身手工堆塑鱼化龙纹样，鱼身翻卷、龙首昂然，取「鲤鱼跃龙门」的民间吉意。坯体施米黄釉，出窑呈温润蜜蜡色，盖顶点缀窑变蓝斑，自然天成。短流出水利落，断水干净；配套品茗杯同窑同釉，色泽统一。一壶一杯，日常泡茶雅致趁手，也是承载贵州民间泥塑题材的手作器物。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="taotao" data-sub="茶具" href="product.html?id=107">
+        <div class="product-img"><img src="assets/products/tt03.webp" alt="琥珀釉公道杯套装" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>琥珀釉公道杯套装</h3>
+            <span class="product-price">¥98<i>/套</i></span>
+          </div>
+          <p class="product-desc">含一只带把公道杯与两只圈足品茗杯，三件同窑同釉、色泽统一。坯体手工拉坯成型，施琥珀褐釉，釉面莹润，杯身留有一道道细密旋纹，是手作留下的天然印记。公道杯口缘外撇，分茶利落；小杯圈足稳重，握感温厚。整套古朴耐看，是茶席上一眼可辨的土陶组合。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="taotao" data-sub="摆件" href="product.html?id=108">
+        <div class="product-img"><img src="assets/products/tt04.webp" alt="窑变釉陶罐组合" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>窑变釉陶罐组合</h3>
+            <span class="product-price">¥108<i>/组</i></span>
+          </div>
+          <p class="product-desc">一组土陶罐器：绿釉小罐可层层叠置，釉色由青转黛、莹亮如瓷；米黄釉大罐罐身满布细密旋纹，釉薄处透出胎土本色。均为手工拉坯、高温一次烧成，窑变各异，件件不同。可作花器、储物罐或案头陈设，叠放收纳亦不占地方。</p>
+        </div>
+      </a>
+      <a class="product-card" data-cat="taotao" data-sub="茶具" href="product.html?id=109">
+        <div class="product-img"><img src="assets/products/tt05.webp" alt="双节温茶壶" loading="lazy" /></div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>双节温茶壶</h3>
+            <span class="product-price">¥88<i>/个</i></span>
+          </div>
+          <p class="product-desc">上下两节结构：上为小茶壶，下为承托水碗，碗中注入热水即可为壶里茶汤保温，是旧时茶桌上的巧思。坯体施米黄釉，釉色温润内敛，久用愈显包浆。整体小巧，单手可握，适合一人独饮。手工拉坯成型，泥料取自贵州本地陶土，质朴耐看。</p>
+        </div>
+      </a>
+</div>
+  </section>
+
+  <!-- 商家新品：入驻商家上架中的商品（内容由 shop-entry.js 动态渲染，没有商品时整块隐藏） -->
+  <section id="merchantNew" class="mn-section" hidden>
+    <h2 class="section-title">商家新品</h2>
+    <p class="mn-sub">来自入驻商家 · 最新上架的手作陶艺</p>
+    <div class="mn-grid" id="merchantNewGrid"></div>
+  </section>
+
+  <!-- 团队动态：横向时间轴（一排两个时间段，内容由 scripts/gen_news.py 从新闻稿生成） -->
+  <section id="team" class="team">
+    <h2 class="section-title">团队动态</h2>
+    <p class="team-sub">从窑口到国际舞台 · 泥璞天成的成长足迹</p>
+
+    <!-- NEWS-TIMELINE:START -->
+  <ol class="timeline" id="teamTimeline">
+    <li class="tl-item">
+      <div class="tl-when"><span class="tl-md">07.09</span><span class="tl-y">2025</span></div>
+      <div class="tl-rail"><span class="tl-dot"></span></div>
+      <article class="tl-card">
+        <span class="tl-tag">国际舞台</span>
+        <h3 class="tl-title">泥璞天成携牙舟陶文创亮相生态文明贵阳国际论坛，王兴莎与联合国教科文组织代表共话非遗出海</h3>
+
+          <p class="tl-source">原始报道：中国教育在线（贵州站）《贵州建设职业技术学院师生携牙舟陶文创亮相生态文明贵阳国际论坛获嘉宾高度赞誉》</p>
+          <div class="tl-media tl-media-4">
+            <figure class="tl-figure"><img src="assets/news/n01-1.webp?v=1" alt="泥璞天成携牙舟陶文创亮相生态文明贵阳国际论坛，王兴莎与联合国教科文组织代表共话非遗出海（图 1）" loading="lazy" /></figure>
+            <figure class="tl-figure"><img src="assets/news/n01-2.webp?v=1" alt="泥璞天成携牙舟陶文创亮相生态文明贵阳国际论坛，王兴莎与联合国教科文组织代表共话非遗出海（图 2）" loading="lazy" /></figure>
+            <figure class="tl-figure"><img src="assets/news/n01-3.webp?v=1" alt="泥璞天成携牙舟陶文创亮相生态文明贵阳国际论坛，王兴莎与联合国教科文组织代表共话非遗出海（图 3）" loading="lazy" /></figure>
+            <figure class="tl-figure"><img src="assets/news/n01-4.webp?v=1" alt="泥璞天成携牙舟陶文创亮相生态文明贵阳国际论坛，王兴莎与联合国教科文组织代表共话非遗出海（图 4）" loading="lazy" /></figure>
+          </div>
+        <div class="tl-body-wrap">
+          <div class="tl-body">
+          <p>2025年7月5日至6日，2025年生态文明贵阳国际论坛在贵阳举行。作为我国唯一以生态文明为主题的国家级、国际性论坛，本届论坛由贵州省人民政府主办，吸引了来自62个国家和地区的近千名嘉宾共赴“绿色之约”。泥璞天成团队携牙舟陶文创产品亮相论坛核心展区，一件件将六百余年牙舟陶历史底蕴与现代创意相融合的作品，成为世界触摸贵州民族文化与非遗保护成果的一扇生动窗口。</p>
+          <p>论坛期间，联合国教科文组织东亚地区办事处主任兼代表夏泽翰教授专程走进牙舟陶展位，细细观赏青釉瓶罐与茶具，与同学们亲切交流。他盛赞牙舟陶是贵州文化的响亮名片，彰显着东方文明的独特魅力，并寄语青年：文化传承，正需要一代代怀揣梦想的年轻人接续努力。</p>
+          <p>展位前，团队负责人王兴莎结合大数据与会计专业所学，与嘉宾探讨了以数据分析助推牙舟陶开拓海外市场的路径——让古老窑口“看得见”世界需求，让世界“读懂”东方泥火之美。“泥”取自然之质，“璞”守本真之美，“天成”循生态之道。在团队看来，泥璞天成的泥料创新正是对“人与自然和谐共生”理念的青春回应——以天然泥料、传统技艺与现代设计相结合，让非遗在绿色转型中焕发新生。从国际论坛的高光时刻出发，泥璞天成更加坚定了把青春答卷写在黔南大地上的决心：以文化自信为根、以乡村振兴为向，让六百年牙舟陶走进更多人的生活。</p>
+          </div>
+          <button type="button" class="tl-more" aria-expanded="false">展开全文</button>
+        </div>
+        <div class="tl-foot">          <a class="tl-origin" href="https://www.eol.cn/guizhou/gzzy/202507/t20250709_2679793.shtml" target="_blank" rel="noopener">查看原文 →</a></div>
+      </article>
+    </li>
+    <li class="tl-item">
+      <div class="tl-when"><span class="tl-md">07.19</span><span class="tl-y">2025</span></div>
+      <div class="tl-rail"><span class="tl-dot"></span></div>
+      <article class="tl-card">
+        <span class="tl-tag">出海问计</span>
+        <h3 class="tl-title">王兴莎对话龙永图：泥璞天成为牙舟陶出海问计《论道》舞台</h3>
+
+
+          <div class="tl-media tl-media-2">
+            <figure class="tl-figure"><img src="assets/news/n02-1.webp?v=1" alt="王兴莎对话龙永图：泥璞天成为牙舟陶出海问计《论道》舞台（图 1）" loading="lazy" /></figure>
+            <figure class="tl-figure"><img src="assets/news/n02-2.webp?v=1" alt="王兴莎对话龙永图：泥璞天成为牙舟陶出海问计《论道》舞台（图 2）" loading="lazy" /></figure>
+          </div>
+        <div class="tl-body-wrap">
+          <div class="tl-body">
+          <p>7月19日，国际会议中心内座无虚席。作为中国入世谈判的亲历者，原国家外经贸部副部长龙永图现场拆解全球贸易规则的撕裂与重构，为中小企业如何在“碎片化”格局中寻找生存缝隙、如何用多边协定为企业筑起“防护盾”提供判断。对外经济贸易大学专家屠新泉则从WTO争端解决机制的利用，讲到区域贸易协定的关税红利，用扎实的案例说明如何让政策成为企业的“隐形利润”。</p>
+          <p>泥璞天成团队负责人王兴莎带着一个具体的问题来到现场：六百年的牙舟陶，怎样才能真正走出国门？她向龙永图请教非遗推广策略，并就牙舟陶文化出海的路径当面问计。围绕“讲好文化故事、用足区域协定红利、把产品做成文化名片”等话题，现场交流持续了很久。</p>
+          <p>“龙永图先生的战略视野、屠新泉老师的规则智慧，加上贵州侨联的资源网络，正在为我们搭建一座穿越关税风暴的桥梁。”王兴莎在团队分享中这样总结此行收获。团队成员把讲座中关于原产地规则、跨境合规与海外仓布局的要点逐条记录，整理成项目出海的“规则清单”。</p>
+          <p>泥璞天成要做的不只是把陶器卖出去，而是把黔南的窑火故事送出去。以此行为起点，团队开始系统研究东南亚市场需求与跨境贸易规则，为牙舟陶走向海外市场做准备。</p>
+          </div>
+          <button type="button" class="tl-more" aria-expanded="false">展开全文</button>
+        </div>
+        <div class="tl-foot"></div>
+      </article>
+    </li>
+    <li class="tl-item">
+      <div class="tl-when"><span class="tl-md">09.04</span><span class="tl-y">2025</span></div>
+      <div class="tl-rail"><span class="tl-dot"></span></div>
+      <article class="tl-card">
+        <span class="tl-tag">非遗推广</span>
+        <h3 class="tl-title">泥璞天成走上贵州“村T”：当六百年牙舟陶遇见民族时装</h3>
+
+          <p class="tl-source">原始报道：贵州建设职业技术学院官网《贵州建设职业技术学院学生团队亮相“村T”民族时装秀》（文/马克思主义学院 杜小红）</p>
+          <div class="tl-media tl-media-2">
+            <figure class="tl-figure"><img src="assets/news/n03-1.webp?v=1" alt="泥璞天成走上贵州“村T”：当六百年牙舟陶遇见民族时装（图 1）" loading="lazy" /></figure>
+            <figure class="tl-figure"><img src="assets/news/n03-2.webp?v=1" alt="泥璞天成走上贵州“村T”：当六百年牙舟陶遇见民族时装（图 2）" loading="lazy" /></figure>
+          </div>
+        <div class="tl-body-wrap">
+          <div class="tl-body">
+          <p>近日，在贵州凯里举行的“村T”非遗文化走秀活动中，泥璞天成团队带来一系列融合牙舟陶元素与现代时装的创新设计——六百余年历史的牙舟陶技艺以时尚语言登上舞台，成为“村T”现场一抹来自黔南的温润釉色。</p>
+          <p>本季作品中，团队以贵州本土民族美学为灵感，以青澜蓝釉为底色，融入苗族鸟纹、布依织锦等传统图案，设计出花瓶、陶艺胸针、耳饰、饰扣等系列产品，让非遗技艺随模特的脚步“流动”起来，完成了一场从窑口到T台的美学表达。</p>
+          <p>台前的光彩，源自长期的乡土扎根。泥璞天成团队长期深入黔南州平塘县牙舟镇等牙舟陶原产地开展实践学习，在专业教师指导下，通过实地调研、技艺体验等方式完整经历泥料制备、手工塑形、釉色烧制等传统工艺流程，从材料研究到成品制作全程参与。把课堂搬进工坊、把论文写在大地上，正是泥璞天成“非遗+乡村振兴”之路最坚实的起点。</p>
+          <p>从“村T”舞台回到乡村工坊，泥璞天成始终相信：非遗的活力藏在生活里，也长在乡土间。下一步，团队将持续深化与原产地工坊的联动，让更多村民在家门口的窑火旁实现增收，让青春创意真正成为乡村工坊振兴的助推器。</p>
+          </div>
+          <button type="button" class="tl-more" aria-expanded="false">展开全文</button>
+        </div>
+        <div class="tl-foot">          <a class="tl-origin" href="https://www.gzjszy.cn/n751/20250904/i13934.html" target="_blank" rel="noopener">查看原文 →</a></div>
+      </article>
+    </li>
+    <li class="tl-item">
+      <div class="tl-when"><span class="tl-md">11.24</span><span class="tl-y">2025</span></div>
+      <div class="tl-rail"><span class="tl-dot"></span></div>
+      <article class="tl-card">
+        <span class="tl-tag">交流学习</span>
+        <h3 class="tl-title">泥璞天成团队负责人王兴莎赴港交流：带着牙舟陶出海的梦想看世界</h3>
+
+          <p class="tl-source">原始报道：贵州建设职业技术学院官网国际交流处《我校学生赴港参加交流学习》</p>
+          <div class="tl-media tl-media-2">
+            <figure class="tl-figure"><img src="assets/news/n04-1.webp?v=1" alt="泥璞天成团队负责人王兴莎赴港交流：带着牙舟陶出海的梦想看世界（图 1）" loading="lazy" /></figure>
+            <figure class="tl-figure"><img src="assets/news/n04-2.webp?v=1" alt="泥璞天成团队负责人王兴莎赴港交流：带着牙舟陶出海的梦想看世界（图 2）" loading="lazy" /></figure>
+          </div>
+        <div class="tl-body-wrap">
+          <div class="tl-body">
+          <p>2025年11月9日至15日，泥璞天成团队负责人王兴莎与同学陈亮经学院选派，参加由贵州省教育国际交流协会组织的为期7天的赴港交流活动。该活动依托香港特别行政区政府“民青局青年内地交流资助计划”开展，是促进贵州与香港青年双向交流的重要项目。</p>
+          <p>7天行程中，两位同学随团先后走进香港专业进修学院、香港树仁大学，参访香港展城馆、香港故宫文化博物馆、文物探知馆、香港立法会、中央图书馆、中华电力公司、金融管理局和马鞍山分区警署，并实地考察尖沙咀、铜锣湾等城区，近距离感受香港的教育制度、历史文化与经济社会发展成果。</p>
+          <p>在香港故宫文化博物馆，王兴莎久久驻足。她表示，看到中华文化在这里被精心收藏、被世界各地观众欣赏，更加坚信手中的牙舟陶有着“说不完的中国故事”；香港作为中西文化交汇之地，也为泥璞天成观察非遗出海打开了一扇窗。此行让她受益匪浅——不仅增长了知识、开阔了视野，更为团队推进牙舟陶海外传播积累了宝贵认知。</p>
+          <p>归来后，王兴莎第一时间在团队内分享了此行所见所闻。下一步，泥璞天成将把国际视野融入项目实践，加快布局牙舟陶的跨境推广与文化出海，让黔南窑火照亮更远的远方。</p>
+          </div>
+          <button type="button" class="tl-more" aria-expanded="false">展开全文</button>
+        </div>
+        <div class="tl-foot">          <a class="tl-origin" href="https://www.gzjszy.cn/site21/n1393/20251127/i63.html" target="_blank" rel="noopener">查看原文 →</a></div>
+      </article>
+    </li>
+    <li class="tl-item">
+      <div class="tl-when"><span class="tl-md">05.25</span><span class="tl-y">2026</span></div>
+      <div class="tl-rail"><span class="tl-dot"></span></div>
+      <article class="tl-card">
+        <span class="tl-tag">理论宣讲</span>
+        <h3 class="tl-title">理论宣讲舞台上的泥璞身影：王兴莎参加“理论‘黔’言・强国复兴有我”第三批宣讲员试讲选拔</h3>
+
+          <p class="tl-source">原始报道：贵州卫视政务理论部《贵州省委党校开展“理论‘黔’言・强国复兴有我”百姓宣讲第三批宣讲员试讲选拔活动》（2026年5月28日发布）</p>
+          <div class="tl-media tl-media-3">
+            <figure class="tl-figure"><img src="assets/news/n05-1.webp?v=1" alt="理论宣讲舞台上的泥璞身影：王兴莎参加“理论‘黔’言・强国复兴有我”第三批宣讲员试讲选拔（图 1）" loading="lazy" /></figure>
+            <figure class="tl-figure"><img src="assets/news/n05-2.webp?v=1" alt="理论宣讲舞台上的泥璞身影：王兴莎参加“理论‘黔’言・强国复兴有我”第三批宣讲员试讲选拔（图 2）" loading="lazy" /></figure>
+            <figure class="tl-figure"><img src="assets/news/n05-3.webp?v=1" alt="理论宣讲舞台上的泥璞身影：王兴莎参加“理论‘黔’言・强国复兴有我”第三批宣讲员试讲选拔（图 3）" loading="lazy" /></figure>
+          </div>
+        <div class="tl-body-wrap">
+          <div class="tl-body">
+          <p>5月25日下午，中共贵州省委党校（贵州行政学院、中共贵州省委讲师团）“理论‘黔’言・强国复兴有我”百姓宣讲第三批宣讲员试讲选拔活动在省委党校薪火书局举行。来自贵阳、遵义、六盘水、毕节等全省各地的13组宣讲员依次登台。</p>
+          <p>登台者中既有全省劳动模范、全国敬老爱老助老模范人物，也有斩获中国国际大学生创新大赛国赛金奖的在校大学生、获评全国优秀指导教师的高校老师；既有市级金牌宣讲员、在全国听障朗诵大赛创佳绩的选手，也有奋战在企业一线的工人师傅和来自基层“农民讲师团”的农民讲师。大家围绕学习贯彻党的二十届四中全会精神、习近平总书记关于青年工作的重要思想、关于树立和践行正确政绩观的重要论述，以及培育和践行社会主义核心价值观、弘扬工匠精神、传承红色基因等主题展开宣讲。</p>
+          <p>泥璞天成团队负责人王兴莎以“理论二人讲”的形式登台，把六百年牙舟陶的传承故事、团队扎根平塘牙舟镇带动乡村工坊增收的实践，讲成了一堂关于青年担当与文化自信的“小切口”党课。经过试讲考核，她成为被中共贵州省委党校聘为“理论‘黔’言・强国复兴有我”宣讲团成员的全省唯一一名高职学生。</p>
+          <p>从窑口到讲台，变的是场景，不变的是泥土里长出来的那股韧劲。泥璞天成将继续把项目实践讲给更多人听，让非遗传承与乡村振兴的故事走进机关、走进社区、走进基层一线。</p>
+          </div>
+          <button type="button" class="tl-more" aria-expanded="false">展开全文</button>
+        </div>
+        <div class="tl-foot">          <a class="tl-origin" href="https://movement.gzstv.com/news/detail/Hzz2Gr/" target="_blank" rel="noopener">查看原文 →</a></div>
+      </article>
+    </li>
+    <li class="tl-item">
+      <div class="tl-when"><span class="tl-md">06.02</span><span class="tl-y">2026</span></div>
+      <div class="tl-rail"><span class="tl-dot"></span></div>
+      <article class="tl-card">
+        <span class="tl-tag">国际交流</span>
+        <h3 class="tl-title">“知行贵州”丝绸之路青年交流计划：王兴莎向马来西亚师生推介牙舟陶</h3>
+
+          <p class="tl-source">素材来源：贵州建设职业技术学院2026“知行贵州”丝绸之路青年交流计划开幕式（团队动态罗列清单）</p>
+          <div class="tl-media tl-media-1">
+            <figure class="tl-figure"><img src="assets/news/n06-1.webp?v=1" alt="“知行贵州”丝绸之路青年交流计划：王兴莎向马来西亚师生推介牙舟陶（图 1）" loading="lazy" /></figure>
+          </div>
+        <div class="tl-body-wrap">
+          <div class="tl-body">
+          <p>6月2日，2026“知行贵州”丝绸之路青年交流计划——“职路黔行·智建赋能：中马青年携手向未来”活动开幕式在学校图书信息楼举行。学校党委副书记、校长万山出席并致辞，党委副书记刘万千主持开幕式，马来西亚苏丹阿兹兰沙理工学院（PSAS）、波德申工艺学院（PPD）、翁姑奥玛理工学院（PUO）12名师生及相关部门负责人参加活动。</p>
+          <p>期间，泥璞天成团队负责人王兴莎为到访的马来西亚师生推介非遗牙舟陶、土陶和黑砂陶，介绍六百年牙舟陶的历史与团队在泥料创新上的尝试，并邀请师生走进工坊亲手体验拉坯与上釉。泥与火的语言无需翻译，一件件带着窑变釉色的作品，让远道而来的青年朋友第一次触摸到黔南的泥土。</p>
+          <p>以陶为媒，中马青年在转动的拉坯机旁结下友谊，也为泥璞天成后续面向东南亚市场的文化交流与产品推广，埋下了第一颗种子。</p>
+          </div>
+          <button type="button" class="tl-more" aria-expanded="false">展开全文</button>
+        </div>
+        <div class="tl-foot"></div>
+      </article>
+    </li>
+    <li class="tl-item">
+      <div class="tl-when"><span class="tl-md">06.15</span><span class="tl-y">2026</span></div>
+      <div class="tl-rail"><span class="tl-dot"></span></div>
+      <article class="tl-card">
+        <span class="tl-tag">媒体报道</span>
+        <h3 class="tl-title">泥璞天成牙舟陶推广实践获中国教育电视台专题报道，全网话题曝光量超2.9亿</h3>
+
+          <p class="tl-source">原始报道：动静新闻·贵州广播电视台官方账号发布的中国教育电视台《闪亮的职教——贵州职教这十年》专题（厚德精技 乐学善教——贵州建设职业技术学院）</p>
+          <div class="tl-media tl-media-3">
+            <figure class="tl-figure"><img src="assets/news/n07-1.webp?v=1" alt="泥璞天成牙舟陶推广实践获中国教育电视台专题报道，全网话题曝光量超2.9亿（图 1）" loading="lazy" /></figure>
+            <figure class="tl-figure"><img src="assets/news/n07-2.webp?v=1" alt="泥璞天成牙舟陶推广实践获中国教育电视台专题报道，全网话题曝光量超2.9亿（图 2）" loading="lazy" /></figure>
+            <figure class="tl-figure"><img src="assets/news/n07-3.webp?v=1" alt="泥璞天成牙舟陶推广实践获中国教育电视台专题报道，全网话题曝光量超2.9亿（图 3）" loading="lazy" /></figure>
+          </div>
+        <div class="tl-body-wrap">
+          <div class="tl-body">
+          <p>近日，中国教育电视台《闪亮的职教——贵州职教这十年》专题节目播出，聚焦贵州建设职业技术学院“厚德、精技、乐学、善教”的办学理念，通过鲜活的师生故事、扎实的创新成果，全方位展现学校十年深耕职业教育的奋进历程。其中，李友老师带领王兴莎团队深耕牙舟陶推广的故事，在“用传统技艺的巧思赋能创新”篇章中被重点讲述。</p>
+          <p>报道称：团队攻克跨境语言沟通等难题，持续推动牙舟陶走出大山——牙舟陶先后登陆央视、入驻贵州“村T”，全网话题曝光量超2.9亿，产品远销东南亚多国。从黔南平塘的窑口火光，到荧屏之上的聚光灯，泥璞天成用青春创意，把六百年非遗“烧”出了新的时代温度。</p>
+          <p>节目中，学院师生把课堂搬进工程现场、把传统技艺变作文创产品、把专业帮扶送到田间地头的一个个故事，与泥璞天成“非遗+乡村振兴”的初心同频共振。泥璞天成的每一步成长，都深深受益于学校产教融合、以技能服务社会的育人沃土。</p>
+          <p>站在新的起点，团队将持续放大品牌传播势能，推动牙舟陶泥料创新成果加快落地：一手联结原产地工坊扩大生产、带动村民就业增收，一手借助数字化渠道开拓更广阔市场，努力让“流量”沉淀为乡村工坊实实在在的“留量”。</p>
+          </div>
+          <button type="button" class="tl-more" aria-expanded="false">展开全文</button>
+        </div>
+        <div class="tl-foot">          <a class="tl-origin" href="https://baijiahao.baidu.com/s?for=pc&amp;id=1868030917570088258&amp;wfr=spider" target="_blank" rel="noopener">查看原文 →</a></div>
+      </article>
+    </li>
+    <li class="tl-item">
+      <div class="tl-when"><span class="tl-md">06.17</span><span class="tl-y">2026</span></div>
+      <div class="tl-rail"><span class="tl-dot"></span></div>
+      <article class="tl-card">
+        <span class="tl-tag">成果展示</span>
+        <h3 class="tl-title">全省职业教育成果展上的“泥璞答卷”：王兴莎向宋广强介绍牙舟陶非遗成果</h3>
+
+          <p class="tl-source">原始报道：中国教育新闻网《贵州省职业学校第五届“大思政课”暨全省职业教育成果展举办》（记者 孙腾蛟 通讯员 王俊菲，2026年6月18日发布）</p>
+          <div class="tl-media tl-media-1">
+            <figure class="tl-figure"><img src="assets/news/n08-1.webp?v=1" alt="全省职业教育成果展上的“泥璞答卷”：王兴莎向宋广强介绍牙舟陶非遗成果（图 1）" loading="lazy" /></figure>
+          </div>
+        <div class="tl-body-wrap">
+          <div class="tl-body">
+          <p>6月17日，贵州省职业学校第五届“大思政课”暨全省职业教育成果展在贵州装备制造职业学院举行，全省60余所职业院校师生代表及行业企业嘉宾齐聚一堂。活动创新搭建“成果展示+会议交流+舞台展演+课例观摩”四位一体活动矩阵，形成“红色铸魂+技能强基”的鲜明育人特色。</p>
+          <p>“正心·培根铸魂”“格物·百工竞秀”“和合·万象共生”“大成·赓续致远”四大主题展区依次铺展，60所院校、1600余件展品琳琅满目，非遗文创作品承载着民族文化的深厚底蕴，成为展区里引人驻足的一抹亮色。</p>
+          <p>在展示现场，泥璞天成团队负责人王兴莎向中共贵州省委教育工委副书记（正厅长级）、省教育厅党组成员宋广强介绍团队带来的牙舟陶、土陶与黑砂陶非遗成果，从泥料改良讲到文创开发，从原产地工坊讲到带动村民增收的实践，汇报了团队以“非遗+乡村振兴”为主线开展项目实践的进展。</p>
+          <p>从课堂走向社会，从书本走向实践。泥璞天成的成长，正是贵州职业教育“大思政课”建设成果的一个生动注脚——把专业所学用在乡土上，把青春梦想写在黔中大地上。</p>
+          </div>
+          <button type="button" class="tl-more" aria-expanded="false">展开全文</button>
+        </div>
+        <div class="tl-foot">          <a class="tl-origin" href="https://www.jyb.cn/rmtzcg/xwy/wzxw/202606/t20260618_2111492631.html" target="_blank" rel="noopener">查看原文 →</a></div>
+      </article>
+    </li>
+    <li class="tl-item">
+      <div class="tl-when"><span class="tl-md">09.13</span><span class="tl-y">2026</span></div>
+      <div class="tl-rail"><span class="tl-dot"></span></div>
+      <article class="tl-card">
+        <span class="tl-tag">国际交流</span>
+        <h3 class="tl-title">泥璞天成走进吉隆坡：陈亮参加中马土陶文化交流</h3>
+
+
+          <div class="tl-media tl-media-1">
+            <figure class="tl-figure"><img src="assets/news/n09-1.webp?v=1" alt="泥璞天成走进吉隆坡：陈亮参加中马土陶文化交流（图 1）" loading="lazy" /></figure>
+          </div>
+        <div class="tl-body-wrap">
+          <div class="tl-body">
+          <p>9月13日，泥璞天成团队成员陈亮赴马来西亚吉隆坡 Jalan Sultan Hishamuddin 开展国际文化交流，与当地学生围绕本土土陶展开共同研讨。</p>
+          <p>交流中，陈亮介绍了贵州土陶的传承脉络、釉色特点与团队在泥料创新上的探索；马来西亚学生则分享了本地陶艺在成型手法、装饰语言与烧成方式上的习惯。两地泥料一比，差异立刻显现：矿物成分不同，可塑性与呈色就有明显区别，烧成后的质感也各不相同。</p>
+          <p>在陶艺工作室里，陈亮动手学习了当地的陶艺制作工艺，从揉泥到拉坯、从修坯到装饰，边做边问，把马来西亚本地泥料的特质一一记录下来。这些一手资料，将补充进团队的泥料对比研究档案。</p>
+          <p>从“知行贵州”的校园推介，到吉隆坡的工作台前，泥璞天成的国际化步伐正在加快。团队希望以陶为桥，让中国非遗故事被更多海外青年听见。</p>
+          </div>
+          <button type="button" class="tl-more" aria-expanded="false">展开全文</button>
+        </div>
+        <div class="tl-foot"></div>
+      </article>
+    </li>
+    <li class="tl-item">
+      <div class="tl-when"><span class="tl-md">09.15</span><span class="tl-y">2026</span></div>
+      <div class="tl-rail"><span class="tl-dot"></span></div>
+      <article class="tl-card">
+        <span class="tl-tag">一带一路</span>
+        <h3 class="tl-title">非遗成果亮相宜昌：傅素婷携牙舟陶参加第二届“一带一路”职业教育国际论坛</h3>
+        <p class="tl-date-line">发布时间：2026年9月15日至17日</p>
+
+          <div class="tl-media tl-media-2">
+            <figure class="tl-figure"><img src="assets/news/n10-1.webp?v=1" alt="非遗成果亮相宜昌：傅素婷携牙舟陶参加第二届“一带一路”职业教育国际论坛（图 1）" loading="lazy" /></figure>
+            <figure class="tl-figure"><img src="assets/news/n10-2.webp?v=1" alt="非遗成果亮相宜昌：傅素婷携牙舟陶参加第二届“一带一路”职业教育国际论坛（图 2）" loading="lazy" /></figure>
+          </div>
+        <div class="tl-body-wrap">
+          <div class="tl-body">
+          <p>9月15日至17日，由中华职业教育社主办的第二届“一带一路”职业教育国际论坛暨全国优秀非遗教学成果展示活动在湖北宜昌举行。论坛以“技能创造美好未来”为主题，来自东南亚、中亚、非洲12个国家的近40位外方政府、使馆及院校代表，与国内300余名职业院校、企业代表共话职业教育对外开放，优秀非遗教学成果展同步开展。</p>
+          <p>泥璞天成团队成员傅素婷携牙舟陶、土陶、黑砂陶作品参加活动，在非遗教学成果展示区向与会领导、行业专家及兄弟院校代表介绍作品背后的技艺与故事。六百年牙舟陶的青釉窑变、土陶与黑砂陶的朴素质感，引来不少国内外嘉宾驻足观看、上手体验。</p>
+          <p>“以非遗为媒，促合作共赢”，是本次活动的理念。通过与其他院校非遗项目的交流互鉴，团队也看到了自己的差距与方向：如何让非遗教学成果真正转化成市场认可的产品，如何让技艺传承反哺原产地乡村。</p>
+          <p>扬帆向丝路，泥火亦远行。此次宜昌之行，让泥璞天成更加坚定了“非遗+职业教育+国际传播”的路径，也为后续依托“一带一路”平台推动牙舟陶出海积累了资源。</p>
+          </div>
+          <button type="button" class="tl-more" aria-expanded="false">展开全文</button>
+        </div>
+        <div class="tl-foot"></div>
+      </article>
+    </li>
+    <li class="tl-item">
+      <div class="tl-when"><span class="tl-md">10.11</span><span class="tl-y">2026</span></div>
+      <div class="tl-rail"><span class="tl-dot"></span></div>
+      <article class="tl-card">
+        <span class="tl-tag">创新创业</span>
+        <h3 class="tl-title">以泥为媒，逐梦振兴——泥璞天成团队亮相2026年“创青春”贵州省青年创新创业大赛</h3>
+
+          <p class="tl-source">原始报道：人民网——贵州频道《2026年“创青春”贵州省青年创新创业大赛圆满收官》（记者 江枫）</p>
+          <div class="tl-media tl-media-2">
+            <figure class="tl-figure"><img src="assets/news/n11-1.webp?v=1" alt="以泥为媒，逐梦振兴——泥璞天成团队亮相2026年“创青春”贵州省青年创新创业大赛（图 1）" loading="lazy" /></figure>
+            <figure class="tl-figure"><img src="assets/news/n11-2.webp?v=1" alt="以泥为媒，逐梦振兴——泥璞天成团队亮相2026年“创青春”贵州省青年创新创业大赛（图 2）" loading="lazy" /></figure>
+          </div>
+        <div class="tl-body-wrap">
+          <div class="tl-body">
+          <p>10月10日，2026年“创青春”贵州省青年创新创业大赛在贵阳圆满收官。本届大赛以“青春在中国式现代化贵州实践中挺膺担当”为主题，累计征集到432个青年创业项目同台角逐，参赛项目覆盖科创研发、乡村振兴、文旅融合、社会服务、数字经济等多个领域。泥璞天成团队带着“深耕陶器泥料创新、助力乡村工坊振兴”的项目实践走进大赛，与全省创业青年交流互鉴。</p>
+          <p>赛事期间，团队把“泥料创新+非遗文创+乡村工坊”的项目路径带上交流舞台，围绕天然泥料改良、文创产品开发与工坊联动模式认真听取专家点评，并与各领域创业者互学互鉴，进一步打磨项目逻辑与成长规划。</p>
+          <p>团队负责人王兴莎在赛后感慨：“这次大赛不仅是一次同台竞技的机会，更是难得的学习交流平台，专家的点评点拨、同行创业者的经验分享，帮我们理清了项目后续发展的思路。”</p>
+          <p>以赛促学、以赛促创。从生态文明贵阳国际论坛到“创青春”赛场，泥璞天成始终把项目根植于乡土：泥料取之于田，工坊兴之于村。接下来，团队将带着大赛反馈完善“泥料创新+非遗文创+乡村工坊”融合发展模式，积极备战中国国际大学生创新大赛“青年红色筑梦之旅”赛道，让青春在乡村振兴的火热实践中绽放绚丽之花。</p>
+          </div>
+          <button type="button" class="tl-more" aria-expanded="false">展开全文</button>
+        </div>
+        <div class="tl-foot"></div>
+      </article>
+    </li>
+  </ol>
+    <!-- NEWS-TIMELINE:END -->
+  </section>
+
+  <!-- 关于贵州 -->
+  <section id="about" class="about">
+    <div class="about-card">
+      <div class="about-text">
+        <p class="kicker">关于陶泥纹创数字平台</p>
+        <h2>把山里的纹样<br/>带到世界眼前</h2>
+        <p>
+          贵州是「纹」的中国心脏。苗族古歌里讲，蝴蝶妈妈孕育了万物，
+          绣片上的蝴蝶、鸟、鱼、龙便成为族群最古老的语言。
+          我们走遍黔东南、黔西南、黔北的村寨，把绣娘手中的针脚、
+          蓝白相间的纹样、芦笙场上的银光，一一记录、拆解、再造。
+        </p>
+        <p>
+          这里的 3.2 万组纹样，<b>全部可下载、可编辑、可商用</b>。
+          让古老的纹样成为你的下一件作品。
+        </p>
+        <div class="about-actions">
+          <a class="solid-btn" href="#library">开始浏览</a>
+          <a class="ghost-btn js-consult" role="button" tabindex="0" style="cursor:pointer;">合作咨询</a>
+        </div>
+      </div>
+      <div class="about-art" id="aboutArt" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="brand">
+          <span class="brand-mark">
+            <img src="assets/logo.png" alt="匠心铸梦" width="32" height="32" />
+          </span>
+          <span class="brand-text">陶泥纹创数字平台</span>
+        </div>
+        <p class="footer-line">把贵州十七万平方公里上的针线，<br/>织成可以被世界使用的纹样。</p>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <h4>纹样库</h4>
+          <a>苗族纹样</a><a>蓝白纹样</a><a>器饰纹样</a><a>布依纹样</a>
+        </div>
+        <div>
+          <h4>服务</h4>
+          <a>品牌定制</a><a>学术授权</a><a>图案授权</a><a>教育合作</a>
+        </div>
+        <div>
+          <h4>关于</h4>
+          <a>团队</a><a>田野记录</a><a>媒体报道</a><a>联系方式</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 陶泥纹创数字平台 Guizhou Pattern Library. Crafted with respect for 绣娘.</div>
+  </footer>
+
+  <!-- 详情模态框 -->
+  <div class="modal-mask" id="modalMask" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="关闭">×</button>
+      <div class="modal-art" id="modalArt"></div>
+      <div class="modal-info">
+        <p class="modal-cat" id="modalCat"></p>
+        <h3 id="modalTitle"></h3>
+        <p class="modal-desc" id="modalDesc"></p>
+        <dl class="modal-meta">
+          <div><dt>民族</dt><dd id="modalEthnic"></dd></div>
+          <div><dt>地域</dt><dd id="modalRegion"></dd></div>
+          <div><dt>工艺</dt><dd id="modalCraft"></dd></div>
+          <div><dt>年代</dt><dd id="modalEra"></dd></div>
+        </dl>
+        <div class="modal-actions">
+          <button class="solid-btn">下载 SVG</button>
+          <button class="ghost-btn">加入收藏</button>
+          <button class="ghost-btn">查看矢量</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 浮动侧栏 -->
+  <aside class="floating-tools" aria-label="工具">
+    <button class="float-btn" title="客服"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 1 1-3.2-6.4L21 4l-1 4-4 1 1.5-1.5"/></svg></button>
+    <button class="float-btn" title="收藏"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12,3 15,10 22,11 17,16 18,23 12,19 6,23 7,16 2,11 9,10"/></svg></button>
+    <button class="float-btn" title="回到顶部" id="toTop"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 14l7-7 7 7"/></svg></button>
+  </aside>
+
+  <!-- 登录 / 注册 弹窗 -->
+  <div class="auth-mask" id="authMask" aria-hidden="true">
+    <div class="auth-modal" role="dialog" aria-modal="true" aria-label="登录或注册">
+      <button class="auth-close" id="authClose" aria-label="关闭">&times;</button>
+      <div class="auth-head">
+        <div class="auth-logo" aria-hidden="true">
+          <img src="assets/logo.png" alt="匠心铸梦" width="46" height="46" />
+        </div>
+        <h3 id="authTitle">欢迎来到陶泥纹创数字平台</h3>
+        <p class="auth-sub">登录后即可收藏纹样、下载素材、管理订单</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">登录</button>
+        <button class="auth-tab" data-tab="register">注册</button>
+      </div>
+
+      <!-- 登录 -->
+      <form class="auth-form active" id="formLogin" autocomplete="off">
+        <label class="auth-label">账号（手机号或邮箱）</label>
+        <div class="auth-field"><input type="text" id="loginAccount" placeholder="请输入账号" /></div>
+        <label class="auth-label">密码</label>
+        <div class="auth-field"><input type="password" id="loginPwd" placeholder="请输入密码" /></div>
+        <button type="submit" class="auth-submit">登录</button>
+        <p class="auth-tip">没有账号？切换到「注册」即可创建</p>
+      </form>
+
+      <!-- 注册 -->
+      <form class="auth-form" id="formRegister" autocomplete="off">
+        <label class="auth-label">账号（手机号或邮箱）</label>
+        <div class="auth-field"><input type="text" id="regAccount" placeholder="至少 3 个字符" /></div>
+        <label class="auth-label">昵称（选填）</label>
+        <div class="auth-field"><input type="text" id="regName" placeholder="展示名称，留空则用账号" /></div>
+        <label class="auth-label">密码</label>
+        <div class="auth-field"><input type="password" id="regPwd" placeholder="至少 6 位" /></div>
+        <label class="auth-label">确认密码</label>
+        <div class="auth-field"><input type="password" id="regPwd2" placeholder="再次输入密码" /></div>
+        <button type="submit" class="auth-submit">注册</button>
+      </form>
+
+      <!-- 已登录状态 -->
+      <div class="auth-logged" id="authLogged" style="display:none;">
+        <div class="auth-avatar" id="authAvatar">用</div>
+        <p class="auth-welcome">您好，<b id="authName">用户</b></p>
+        <button class="auth-submit ghost" id="authLogout">退出登录</button>
+      </div>
+
+      <p class="auth-foot">登录即代表同意《用户协议》与《隐私政策》</p>
+    </div>
+  </div>
+
+  <!-- 申请开店 弹窗 -->
+  <div class="auth-mask" id="applyMask" aria-hidden="true">
+    <div class="auth-modal apply-wide" role="dialog" aria-modal="true" aria-label="申请开店">
+      <button class="auth-close" id="applyClose" aria-label="关闭">&times;</button>
+      <div class="auth-head">
+        <div class="auth-logo" aria-hidden="true">
+          <img src="assets/logo.png" alt="匠心铸梦" width="46" height="46" />
+        </div>
+        <h3 id="applyTitle">申请开店</h3>
+        <p class="auth-sub" id="applySub">提交后由平台管理员审核，通过即可上架商品</p>
+      </div>
+
+      <p class="apply-reject" id="applyReject" style="display:none;"></p>
+
+      <form id="applyForm" autocomplete="off">
+        <label class="auth-label">店铺名称</label>
+        <div class="auth-field"><input type="text" id="applyShopName" maxlength="40" placeholder="2~40 个字符，如：黔泥手作" /></div>
+
+        <label class="auth-label">店铺 Logo（可留空）</label>
+        <div class="apply-media">
+          <div class="apply-preview" id="applyLogoPreview">暂无</div>
+          <div class="apply-media-main">
+            <div class="auth-field"><input type="text" id="applyLogo" maxlength="500" placeholder="图片地址 /uploads/xxx 或 https://…" /></div>
+            <div class="apply-media-actions">
+              <button type="button" class="apply-file-btn" id="applyLogoPick">选择本地图片</button>
+              <span class="apply-hint" id="applyLogoHint">上传后自动填入地址</span>
+            </div>
+          </div>
+          <input type="file" id="applyLogoFile" accept="image/*" hidden />
+        </div>
+
+        <label class="auth-label">联系电话</label>
+        <div class="auth-field"><input type="text" id="applyPhone" maxlength="32" placeholder="手机号 / 微信，方便买家联系" /></div>
+
+        <label class="auth-label">店铺简介（选填）</label>
+        <div class="auth-field svc-area"><textarea id="applyIntro" maxlength="500" placeholder="介绍你的店铺与手艺"></textarea></div>
+
+        <button type="submit" class="auth-submit" id="applySubmit">提交申请</button>
+      </form>
+      <p class="auth-foot">审核通过后，导航栏会出现「商家后台」入口</p>
+    </div>
+  </div>
+
+  <!-- 定制服务 弹窗 -->
+  <div class="auth-mask" id="customMask" aria-hidden="true">
+    <div class="auth-modal" role="dialog" aria-modal="true" aria-label="纹样定制服务">
+      <button class="auth-close" id="customClose" aria-label="关闭">&times;</button>
+      <div class="auth-head">
+        <div class="auth-logo" aria-hidden="true">
+          <img src="assets/logo.png" alt="匠心铸梦" width="46" height="46" />
+        </div>
+        <h3>纹样定制服务</h3>
+        <p class="auth-sub">告诉我们您的需求，由设计师为您专属打造</p>
+      </div>
+
+      <form id="customForm" autocomplete="off">
+        <label class="auth-label">称呼</label>
+        <div class="auth-field"><input type="text" id="custName" placeholder="怎么称呼您" /></div>
+
+        <label class="auth-label">联系方式</label>
+        <div class="auth-field"><input type="text" id="custContact" placeholder="手机号 / 微信 / QQ" /></div>
+
+        <label class="auth-label">用途</label>
+        <div class="auth-field">
+          <select id="custUse">
+            <option>服装服饰</option>
+            <option>家居软装</option>
+            <option>品牌 LOGO</option>
+            <option>礼品包装</option>
+            <option>文创产品</option>
+            <option>其他</option>
+          </select>
+        </div>
+
+        <label class="auth-label">风格偏好</label>
+        <div class="auth-field"><input type="text" id="custStyle" placeholder="如：苗族风 / 创意装饰 / 具体民族" /></div>
+
+        <label class="auth-label">具体要求</label>
+        <div class="auth-field svc-area">
+          <textarea id="custReq" placeholder="请描述您想要的纹样、配色、尺寸、数量等"></textarea>
+        </div>
+
+        <button type="submit" class="auth-submit">提交需求</button>
+      </form>
+
+      <div id="customDone" style="display:none;text-align:center;padding:14px 0;">
+        <div class="auth-avatar" style="margin:6px auto 14px;">✓</div>
+        <p style="color:#eaf2ff;font-size:15px;margin:0 0 6px;">已收到您的需求</p>
+        <p style="color:rgba(207,224,255,.8);font-size:13px;margin:0;">我们的设计师会在 1–2 个工作日内与您联系。</p>
+        <button class="auth-submit ghost" id="customBack" style="margin-top:18px;">好的</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 合作咨询 弹窗（聊天页） -->
+  <div class="auth-mask" id="consultMask" aria-hidden="true">
+    <div class="auth-modal svc-wide" role="dialog" aria-modal="true" aria-label="合作咨询">
+      <button class="auth-close" id="consultClose" aria-label="关闭">&times;</button>
+
+      <!-- 选择页 -->
+      <div id="consultChoice">
+        <div class="auth-head">
+          <div class="auth-logo" aria-hidden="true">
+            <img src="assets/logo.png" alt="匠心铸梦" width="46" height="46" />
+          </div>
+          <h3>合作咨询</h3>
+          <p class="auth-sub">选择您方便的咨询方式，我们将第一时间为您服务</p>
+        </div>
+        <div class="consult-choices">
+          <button class="consult-choice" id="goOnline">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 1 1-3.2-6.4L21 4l-1 4-4 1 1.5-1.5"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg>
+            在线咨询
+            <span>即时沟通 · 发送需求</span>
+          </button>
+          <button class="consult-choice" id="goPhone">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg>
+            电话咨询
+            <span>直接拨打 · 快速对接</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 在线咨询：聊天 -->
+      <div id="consultChat" style="display:none;">
+        <div class="chat-top">
+          <button class="chat-back" id="chatBack">‹ 返回</button>
+          <span class="chat-title">在线咨询 · 陶泥纹创数字平台客服</span>
+        </div>
+        <div class="chat-box" id="chatBox">
+        </div>
+        <div class="chat-input-row">
+          <input type="text" id="chatInput" placeholder="输入您想咨询的内容…" />
+          <button class="chat-send" id="chatSend">发送</button>
+        </div>
+      </div>
+
+      <!-- 电话咨询 -->
+      <div id="consultPhone" style="display:none;text-align:center;padding:10px 0;">
+        <div class="auth-head">
+          <div class="auth-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#cfe0ff" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg>
+          </div>
+          <h3>电话咨询</h3>
+          <p class="auth-sub">工作时间：9:00 – 18:00（周一至周六）</p>
+        </div>
+        <div class="phone-show">
+          <a href="tel:15085706529" class="phone-number">150 8570 6529</a>
+          <button class="auth-submit ghost" id="phoneCopy" style="margin-top:10px;">复制号码</button>
+        </div>
+        <button class="auth-submit" id="phoneDial" style="margin-top:14px;">立即拨打</button>
+        <button class="auth-submit ghost" id="phoneBack" style="margin-top:10px;">返回</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="craft.js?v=3"></script>
+  <script src="data.js?v=18"></script>
+  <script src="config.js?v=7"></script>
+  <script src="api.js?v=9"></script>
+  <script src="script.js?v=31"></script>
+  <script src="shop-entry.js?v=3"></script>
+</body>
+</html>

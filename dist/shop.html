@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>商家后台 | 陶泥纹创数字平台</title>
+  <link rel="stylesheet" href="styles.css?v=28" />
+  <link rel="stylesheet" href="shop.css?v=3" />
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">
+          <img src="assets/logo.png" alt="匠心铸梦" height="44" />
+        </span>
+        <span class="brand-text">陶泥纹创数字平台</span>
+      </a>
+      <nav class="primary-nav">
+        <a href="index.html">首页</a>
+        <a href="index.html#library">纹样库</a>
+        <a href="index.html#products">产品介绍</a>
+        <a href="shop.html#cart" id="navShopLink" class="active">购物车</a>
+      </nav>
+      <div class="nav-tools">
+        <a class="ghost-btn" href="index.html">返回首页</a>
+        <a class="login-btn logged" id="shopUser" href="index.html">商家</a>
+        <button class="ghost-btn" id="shopLogout" type="button">退出</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shop-main">
+    <!-- 店铺信息头 -->
+    <div class="shop-topbar">
+      <div class="shop-ident">
+        <div class="shop-logo" id="shopLogo">店</div>
+        <div>
+          <h1 id="shopName">商家后台</h1>
+          <p id="shopMeta">加载中...</p>
+        </div>
+      </div>
+      <div class="shop-topnav">
+        <a class="shop-tab" href="shop.html#cart" data-route="cart">购物车<b class="tab-badge" id="cartBadge" hidden>0</b></a>
+        <a class="shop-tab" href="shop.html#orders" data-route="orders">我的订单</a>
+        <a class="shop-tab" href="shop.html#merchant" data-route="merchant" id="merchantTab" hidden>商家后台</a>
+      </div>
+    </div>
+
+    <div id="shopView">
+      <p class="shop-loading">加载中...</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-bottom">© 2026 陶泥纹创数字平台 Guizhou Pattern Library. 商家后台</div>
+  </footer>
+
+  <!-- 商品编辑弹窗 -->
+  <div class="auth-mask" id="prodMask" aria-hidden="true">
+    <div class="auth-modal prod-wide" role="dialog" aria-modal="true" aria-label="商品编辑">
+      <button class="auth-close" id="prodClose" aria-label="关闭">&times;</button>
+      <div class="auth-head">
+        <h3 id="prodTitle">新建商品</h3>
+        <p class="auth-sub">价格按「元」填写，后端统一按分存储；图片 1~3 张，可填地址或选本地图片</p>
+      </div>
+
+      <form id="prodForm" autocomplete="off">
+        <label class="auth-label">商品名称</label>
+        <div class="auth-field"><input type="text" id="prodName" maxlength="60" placeholder="如：青釉德钟壶" /></div>
+
+        <div class="prod-row2">
+          <div>
+            <label class="auth-label">价格（元）</label>
+            <div class="auth-field"><input type="number" id="prodPrice" min="0" step="0.01" placeholder="99.00" /></div>
+          </div>
+          <div>
+            <label class="auth-label">库存</label>
+            <div class="auth-field"><input type="number" id="prodStock" min="0" step="1" placeholder="50" /></div>
+          </div>
+        </div>
+
+        <div class="prod-row2">
+          <div>
+            <label class="auth-label">单位</label>
+            <div class="auth-field"><input type="text" id="prodUnit" maxlength="20" placeholder="/件" /></div>
+          </div>
+          <div>
+            <label class="auth-label">分类</label>
+            <div class="auth-field">
+              <select id="prodCat">
+                <option value="">未分类</option>
+                <option value="yazhou">牙舟陶类</option>
+                <option value="tutao">贵州砂陶类</option>
+                <option value="taotao">贵州土陶类</option>
+                <option value="other">其他手作</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="prod-row2">
+          <div>
+            <label class="auth-label">工艺（选填）</label>
+            <div class="auth-field"><input type="text" id="prodCraft" maxlength="64" placeholder="如：手工拉坯 · 高温窑烧" /></div>
+          </div>
+          <div>
+            <label class="auth-label">规格（选填）</label>
+            <div class="auth-field"><input type="text" id="prodSpec" maxlength="64" placeholder="如：容量 120ml" /></div>
+          </div>
+        </div>
+
+        <label class="auth-label">商品图片（第 1 张为主图）</label>
+        <div class="prod-images" id="prodImages"></div>
+
+        <label class="auth-label">商品描述</label>
+        <div class="auth-field svc-area"><textarea id="prodDesc" maxlength="2000" placeholder="材质、工艺、尺寸、适用场景…"></textarea></div>
+
+        <p class="prod-tip" id="prodTip"></p>
+        <button type="submit" class="auth-submit" id="prodSubmit">保存商品</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="config.js?v=7"></script>
+  <script src="api.js?v=9"></script>
+  <script src="shop.js?v=3"></script>
+</body>
+</html>

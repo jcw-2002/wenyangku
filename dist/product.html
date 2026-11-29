@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>产品详情 | 陶泥纹创数字平台</title>
+  <link rel="stylesheet" href="styles.css?v=32" />
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">
+          <img src="assets/logo.png" alt="匠心铸梦" height="44" />
+        </span>
+        <span class="brand-text">陶泥纹创数字平台</span>
+      </a>
+      <nav class="primary-nav">
+        <a href="index.html">首页</a>
+        <a href="index.html#library">纹样库</a>
+        <a href="index.html#categories">素材库</a>
+        <a href="index.html#craft">练泥工艺</a>
+        <a href="index.html#products" class="active">产品介绍</a>
+        <a href="index.html#team">团队动态</a>
+        <a href="index.html#about">关于</a>
+      </nav>
+      <div class="nav-tools">
+        <a class="ghost-btn js-consult" role="button" tabindex="0" style="cursor:pointer;">合作咨询</a>
+        <a class="ghost-btn" href="shop.html#cart">购物车</a>
+        <a class="login-btn" id="pdLogin" href="index.html">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>
+          </svg>
+          登录 / 注册
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pd-main">
+    <nav class="pd-crumb">
+      <a href="index.html">首页</a><span>/</span>
+      <a href="index.html#products">产品介绍</a><span>/</span>
+      <b id="pdCrumbName">产品详情</b>
+    </nav>
+
+    <section class="pd-card">
+      <div class="pd-media">
+        <img id="pdImg" src="" alt="" />
+      </div>
+      <div class="pd-info">
+        <p class="pd-kicker">陶泥纹创数字平台 · 手工陶艺</p>
+        <h1 id="pdName"></h1>
+        <div class="pd-price"><span id="pdPrice"></span><i id="pdUnit"></i><em class="pd-ref">参考价</em></div>
+        <div class="pd-row"><span class="pd-label">编号</span><span id="pdNo"></span></div>
+        <div class="pd-row"><span class="pd-label">类别</span><span id="pdCat"></span></div>
+        <div class="pd-row"><span class="pd-label">工艺</span><span id="pdCraft"></span></div>
+        <div class="pd-row" id="pdSpecRow"><span class="pd-label">规格</span><span id="pdSpec"></span></div>
+        <p class="pd-desc" id="pdDesc"></p>
+        <div class="pd-actions">
+          <button class="gold-btn" id="pdAddCart" type="button">加入购物车</button>
+          <a class="solid-btn" href="index.html#products">返回产品列表</a>
+          <a class="ghost-btn js-consult" role="button" tabindex="0" style="cursor:pointer;">合作咨询</a>
+        </div>
+        <div class="pd-nav">
+          <a id="pdPrev" class="pd-arrow" href="#">← 上一件</a>
+          <a id="pdNext" class="pd-arrow" href="#">下一件 →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="pd-comments" id="review">
+      <h2 class="pd-comments-title">商品评论<span id="pdCommentCount"></span></h2>
+      <div class="pd-comment-box">
+        <div class="pd-comment-editor">
+          <div class="pd-editor-head">
+            <span class="pd-editor-label">评分</span>
+            <div class="pd-stars" id="pdStars" role="radiogroup" aria-label="评分">
+              <button type="button" class="pd-star is-on" data-star="1" aria-label="1 星">★</button>
+              <button type="button" class="pd-star is-on" data-star="2" aria-label="2 星">★</button>
+              <button type="button" class="pd-star is-on" data-star="3" aria-label="3 星">★</button>
+              <button type="button" class="pd-star is-on" data-star="4" aria-label="4 星">★</button>
+              <button type="button" class="pd-star is-on" data-star="5" aria-label="5 星">★</button>
+            </div>
+            <span class="pd-star-text" id="pdStarText">5 星</span>
+          </div>
+          <textarea id="pdCommentInput" maxlength="500" placeholder="说说你对这件商品的看法..." disabled></textarea>
+          <div class="pd-image-list" id="pdImageList"></div>
+          <div class="pd-comment-actions">
+            <span class="pd-comment-tip" id="pdCommentTip">登录后即可评论</span>
+            <button class="solid-btn" id="pdCommentSubmit" type="button" disabled>发表评论</button>
+          </div>
+        </div>
+
+        <div class="pd-tabs" id="pdTabs">
+          <button type="button" class="pd-tab active" data-tab="featured">精选评论<b id="pdTabFeatured">0</b></button>
+          <button type="button" class="pd-tab" data-tab="all">全部评论<b id="pdTabAll">0</b></button>
+          <button type="button" class="pd-tab" data-tab="suggestions">改进建议<b id="pdTabSug">0</b></button>
+        </div>
+
+        <div class="pd-comment-list" id="pdCommentList">
+          <p class="pd-comment-empty">评论加载中...</p>
+        </div>
+
+        <div class="pd-suggestion" id="pdSuggestionPanel" hidden>
+          <div class="pd-sug-form">
+            <h3 class="pd-sug-form-title">提一条改进建议</h3>
+            <p class="pd-sug-form-sub">不打星，写清你希望改进什么；其他用户可以点「+1 我也想要」，票数越高商家越先看到。</p>
+            <input class="pd-sug-input" id="pdSugTitle" maxlength="60" placeholder="一句话标题，如：希望增加小容量款" />
+            <textarea class="pd-sug-textarea" id="pdSugContent" maxlength="500" placeholder="具体建议：希望哪里改进、加什么功能…"></textarea>
+            <div class="pd-sug-actions">
+              <span class="pd-comment-tip" id="pdSugTip">登录后可提交建议</span>
+              <button class="solid-btn" id="pdSugSubmit" type="button" disabled>提交建议</button>
+            </div>
+          </div>
+          <div class="pd-sug-list" id="pdSugList">
+            <p class="pd-comment-empty">建议加载中...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pd-recommend">
+      <h2 class="section-title">其他产品</h2>
+      <div class="product-grid" id="pdRecommend"></div>
+    </section>
+  </main>
+
+  <!-- 评论转建议 · 页面内自定义弹窗（不使用系统 confirm） -->
+  <div class="pd-convert-mask" id="pdConvertMask" aria-hidden="true">
+    <div class="pd-convert" role="dialog" aria-modal="true" aria-label="转成改进建议">
+      <div class="pd-convert-mark">建议</div>
+      <h3>要把这条评论也发成「改进建议」吗？</h3>
+      <p>建议会出现在「改进建议」标签里，其他用户可以 +1 支持，商家也能直接回复。内容已帮你带入表单。</p>
+      <div class="pd-convert-actions">
+        <button type="button" class="ghost-btn" id="pdConvertCancel">暂不</button>
+        <button type="button" class="solid-btn" id="pdConvertOk">好，去发建议</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="brand">
+          <span class="brand-mark">
+            <img src="assets/logo.png" alt="匠心铸梦" width="32" height="32" />
+          </span>
+          <span class="brand-text">陶泥纹创数字平台</span>
+        </div>
+        <p class="footer-line">把贵州十七万平方公里上的针线，<br/>织成可以被世界使用的纹样。</p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 陶泥纹创数字平台 Guizhou Pattern Library. Crafted with respect for 绣娘.</div>
+  </footer>
+
+  <script src="config.js?v=7"></script>
+  <script src="api.js?v=9"></script>
+  <script src="products.js?v=12"></script>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var id = parseInt(params.get('id') || '1', 10);
+      if (!id || isNaN(id)) id = 1;
+      var staticP = PRODUCTS.filter(function (x) { return x.id === id; })[0] || null;
+
+      function render(p, fromApi) {
+        document.title = p.name + ' | 陶泥纹创数字平台';
+        document.getElementById('pdCrumbName').textContent = p.name;
+        document.getElementById('pdName').textContent = p.name;
+        document.getElementById('pdPrice').textContent = '\u00a5' + p.price;
+        document.getElementById('pdUnit').textContent = p.unit;
+        document.getElementById('pdNo').textContent = 'No.' + String(p.id).padStart(2, '0');
+        document.getElementById('pdDesc').textContent = p.desc;
+        var catLabel = { yazhou: '牙舟陶类', tutao: '贵州砂陶类', taotao: '贵州土陶类' }[p.cat] || '陶艺作品';
+        if (p.sub) catLabel += ' · ' + p.sub;
+        document.getElementById('pdCat').textContent = catLabel;
+        document.getElementById('pdCraft').textContent = p.craft || '';
+        if (p.spec) {
+          document.getElementById('pdSpec').textContent = p.spec;
+        } else {
+          document.getElementById('pdSpecRow').style.display = 'none';
+        }
+        var kicker = document.querySelector('.pd-kicker');
+        if (kicker) {
+          kicker.textContent = fromApi
+            ? ('入驻商家 · ' + (p.shop_name || '商家直供'))
+            : '陶泥纹创数字平台 · 手工陶艺';
+        }
+        var backLink = document.querySelector('.pd-actions .solid-btn');
+        if (backLink) backLink.href = fromApi ? 'index.html#merchantNew' : ('index.html#products-' + p.cat);
+        var img = document.getElementById('pdImg');
+        img.src = p.img;
+        img.alt = p.name;
+
+        var pdNav = document.querySelector('.pd-nav');
+        if (fromApi) {
+          // 商家商品不在静态数组里，没有「上一件 / 下一件」
+          if (pdNav) pdNav.style.display = 'none';
+        } else {
+          // 上一件 / 下一件：在同类别内循环
+          var sameCat = PRODUCTS.filter(function (x) { return x.cat === p.cat; });
+          var ci = sameCat.indexOf(p);
+          var prev = sameCat[(ci - 1 + sameCat.length) % sameCat.length];
+          var next = sameCat[(ci + 1) % sameCat.length];
+          var prevEl = document.getElementById('pdPrev');
+          var nextEl = document.getElementById('pdNext');
+          prevEl.href = 'product.html?id=' + prev.id;
+          nextEl.href = 'product.html?id=' + next.id;
+          prevEl.title = prev.name;
+          nextEl.title = next.name;
+        }
+
+        var rec = PRODUCTS.filter(function (x) { return x.id !== p.id && x.cat === p.cat; }).slice(0, 4);
+        if (rec.length < 4) {
+          rec = rec.concat(PRODUCTS.filter(function (x) {
+            return x.id !== p.id && x.cat !== p.cat && rec.indexOf(x) === -1;
+          }).slice(0, 4 - rec.length));
+        }
+        document.getElementById('pdRecommend').innerHTML = rec.map(function (x) {
+          return '<a class="product-card" href="product.html?id=' + x.id + '">' +
+            '<div class="product-img"><img src="' + x.img + '" alt="' + x.name + '" loading="lazy" /></div>' +
+            '<div class="product-body"><div class="product-head"><h3>' + x.name + '</h3>' +
+            '<span class="product-price">\u00a5' + x.price + '<i>' + x.unit + '</i></span></div>' +
+            '<p class="product-desc">' + x.desc + '</p></div></a>';
+        }).join('');
+
+        Array.prototype.forEach.call(document.querySelectorAll('.js-consult'), function (el) {
+          el.addEventListener('click', function () {
+            var msg = '\u60a8\u597d\uff0c\u6211\u60f3\u54a8\u8be2\u300c' + p.name + '\u300d\uff08\u00a5' + p.price + p.unit + '\uff09\u3002';
+            if (navigator.clipboard) { navigator.clipboard.writeText(msg).catch(function () {}); }
+            alert(msg + '\n\uff08\u5df2\u590d\u5236\uff0c\u53ef\u7c98\u8d34\u7ed9\u5ba2\u670d\uff09');
+          });
+        });
+      }
+
+      if (staticP) { render(staticP, false); return; }
+
+      // 不在静态数组里：可能是商家新上架的商品，走后端接口读取
+      document.getElementById('pdName').textContent = '加载中...';
+      gzApi('/products/' + id).then(function (d) {
+        var imgs = (d.images && d.images.length) ? d.images : (d.image ? [d.image] : []);
+        render({
+          id: d.id,
+          name: d.name,
+          price: d.price_text || (d.price / 100),
+          unit: d.unit || '/件',
+          desc: d.description || '',
+          cat: d.category || '',
+          sub: d.sub_category || '',
+          craft: d.craft || '',
+          spec: d.spec || '',
+          img: imgs[0] || 'assets/logo.png',
+          shop_name: d.shop_name || ''
+        }, true);
+      }).catch(function (err) {
+        document.title = '商品不存在 | 陶泥纹创数字平台';
+        document.getElementById('pdName').textContent = '商品不存在或已下架';
+        document.getElementById('pdPrice').textContent = '';
+        document.getElementById('pdDesc').textContent = (err && err.message) ? err.message : '';
+        var media = document.querySelector('.pd-media');
+        if (media) media.style.display = 'none';
+        var pdNav = document.querySelector('.pd-nav');
+        if (pdNav) pdNav.style.display = 'none';
+        document.getElementById('pdRecommend').innerHTML = '';
+      });
+    })();
+  </script>
+
+  <script src="comments.js?v=1"></script>
+
+  <!-- 加入购物车（详情页；商家商品同样可用） -->
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var id = parseInt(params.get('id') || '1', 10);
+      if (!id || isNaN(id)) return;
+      var btn = document.getElementById('pdAddCart');
+      if (!btn) return;
+      var loginHref = 'index.html?redirect=' + encodeURIComponent('product.html?id=' + id);
+
+      btn.addEventListener('click', async function () {
+        var auth = window.gzGetAuth ? gzGetAuth() : null;
+        if (!auth || !auth.token) {
+          if (window.gzToast) gzToast('请先登录后再加入购物车');
+          location.href = loginHref;
+          return;
+        }
+        if (btn.disabled) return;
+        btn.disabled = true;
+        var label = btn.textContent;
+        btn.textContent = '加入中...';
+        try {
+          var d = await gzApi('/cart', { method: 'POST', body: { product_id: id, quantity: 1 } });
+          if (window.gzToast) gzToast((d && d.message) || '已加入购物车');
+          btn.textContent = '已加入';
+          setTimeout(function () { btn.textContent = label; btn.disabled = false; }, 1200);
+        } catch (err) {
+          btn.disabled = false;
+          btn.textContent = label;
+          if (String(err.message || '').indexOf('登录') !== -1) {
+            if (window.gzClearAuth) gzClearAuth();
+            location.href = loginHref;
+            return;
+          }
+          if (window.gzToast) gzToast('加入购物车失败：' + err.message);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

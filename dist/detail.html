@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>纹样详情 | 陶泥纹创数字平台</title>
+  <link rel="stylesheet" href="styles.css?v=27" />
+  <link rel="stylesheet" href="detail.css?v=9" />
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">
+          <img src="assets/logo.png" alt="匠心铸梦" height="44" />
+        </span>
+        <span class="brand-text">陶泥纹创数字平台</span>
+      </a>
+      <nav class="primary-nav">
+        <a href="index.html">首页</a>
+        <a href="index.html#library" class="active">纹样库</a>
+        <a href="index.html#categories">素材库</a>
+        <a href="index.html#craft">练泥工艺</a>
+        <a href="index.html#products">产品介绍</a>
+        <a href="index.html#team">团队动态</a>
+        <a href="index.html#about">关于</a>
+      </nav>
+      <div class="nav-tools">
+        <a class="ghost-btn" href="index.html">定制服务</a>
+        <a class="ghost-btn" href="index.html">合作咨询</a>
+        <a class="login-btn" href="index.html">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>
+          </svg>
+          登录 / 注册
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="detail-main">
+    <!-- 面包屑 -->
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="index.html">首页</a><span>/</span>
+      <a href="index.html#library">纹样库</a><span>/</span>
+      <span class="current" id="breadName">蝴蝶妈妈</span>
+    </nav>
+
+    <!-- ====== 核心区：大图 + 信息面板 ====== -->
+    <section class="detail-hero" id="detailHero">
+      <!-- 主图区 -->
+      <div class="detail-viewer">
+        <!-- 视图切换标签：线稿版 / 阴阳雕刻版仅在已收录该纹样素材时显示（由 detail.js 控制） -->
+        <div class="view-tabs" role="tablist">
+          <button class="view-tab active" data-view="color" role="tab">彩色版</button>
+          <button class="view-tab" data-view="line" role="tab" id="tabLine" hidden>线稿版</button>
+          <button class="view-tab" data-view="carve" role="tab" id="tabCarve" hidden>阴阳雕刻版</button>
+        </div>
+        <!-- 大图容器 -->
+        <div class="viewer-canvas" id="viewerCanvas">
+          <div class="zoom-controls">
+            <button class="zoom-btn" data-zoom="-20" title="缩小">−</button>
+            <button class="zoom-btn" data-zoom="+20" title="放大">+</button>
+            <button class="zoom-btn" data-zoom="reset" title="重置">↺</button>
+          </div>
+          <div class="zoom-area" id="zoomArea">
+            <div id="mainImageSVG" class="main-svg-wrap"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 信息面板 -->
+      <aside class="detail-info-panel" id="infoPanel">
+        <!-- 标题区 -->
+        <div class="info-header">
+          <span class="badge" id="infoCat">民族纹样</span>
+          <h1 class="info-title" id="infoName">蝴蝶妈妈</h1>
+          <p class="info-alias" id="infoAlias">蝶母纹 · 苗祖纹</p>
+        </div>
+
+        <!-- 元数据栅格 -->
+        <dl class="meta-grid">
+          <div><dt>民族</dt><dd id="infoEthnic">苗族</dd></div>
+          <div><dt>地域</dt><dd id="infoRegion">黔东南·雷山</dd></div>
+          <div><dt>工艺</dt><dd id="infoCraft">陶艺雕刻</dd></div>
+          <div><dt>年代</dt><dd id="infoEra">清末民初</dd></div>
+          <div><dt>载体</dt><dd id="infoCarrier">百鸟衣绣片</dd></div>
+          <div><dt>寓意</dt><dd id="infoMeaning">始祖神、孕育万物</dd></div>
+        </dl>
+
+        <!-- 出处 -->
+        <div class="info-block">
+          <h3>原始出处</h3>
+          <p id="infoSource">黔东南雷山县施洞镇龙船节百鸟衣绣片</p>
+        </div>
+
+        <!-- 文化释义 -->
+        <div class="info-block">
+          <h3>文化释义</h3>
+          <p id="infoBackground"></p>
+        </div>
+
+        <!-- 标签 -->
+        <div class="info-block">
+          <h3>标签</h3>
+          <div class="tag-list" id="tagList"></div>
+        </div>
+
+        <!-- 文件下载选项 -->
+        <div class="info-block download-options">
+          <h3>下载文件</h3>
+          <div class="file-options">
+            <button class="file-opt vector" data-fmt="svg">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+              <span>SVG 矢量</span><small>无限缩放</small>
+            </button>
+            <button class="file-opt png" data-fmt="png">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+              <span>PNG 高清</span><small>1024px</small>
+            </button>
+            <button class="file-opt jpg" data-fmt="jpg">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+              <span>JPG 原图</span><small>1024px</small>
+            </button>
+            <button class="file-opt layered locked" data-fmt="psd">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>分层源文件</span><small>付费会员</small>
+            </button>
+          </div>
+        </div>
+
+        <!-- 版权授权 -->
+        <div class="info-block license-section">
+          <h3>版权授权类型</h3>
+          <div class="license-cards">
+            <div class="license-card free" id="licenseFree">
+              <h4>个人非商用</h4>
+              <span class="license-price">免费</span>
+              <p>学习、临摹、非商业展示</p>
+              <span class="license-badge free-badge">免费</span>
+            </div>
+            <div class="license-card commercial active" id="licenseComm">
+              <h4>商用基础授权</h4>
+              <span class="license-price">¥ 199</span>
+              <p>文创产品、品牌设计、商业印刷</p>
+              <span class="license-badge comm-badge">最常用</span>
+            </div>
+            <div class="license-card exclusive" id="licenseExcl">
+              <h4>独家买断</h4>
+              <span class="license-price">¥ 2,999</span>
+              <p>终身独占、永久商用、专属证书</p>
+              <span class="license-badge excl-badge">买断</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 操作按钮 -->
+        <div class="info-actions">
+          <button class="solid-btn big" id="btnDownload">下载矢量 SVG</button>
+          <button class="gold-btn big" id="btnBuy">购买版权 <span id="buyPrice">…</span></button>
+          <button class="ghost-btn" id="btnFav">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12,3 15,10 22,11 17,16 18,23 12,19 6,23 7,16 2,11 9,10"/></svg>
+            收藏
+          </button>
+          <button class="ghost-btn" id="btnCopyTags">复制标签</button>
+          <button class="ghost-btn" id="btnShare">分享</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ====== 配色方案 ====== -->
+    <section class="palette-section" id="paletteSection">
+      <h2 class="section-title">配色方案</h2>
+      <div class="palette-grid" id="paletteGrid"></div>
+    </section>
+
+    <!-- ====== 古纹赋陶・器物效果图 ====== -->
+    <section class="vase-section" id="vaseSection">
+      <h2 class="section-title">古纹赋陶・器物效果图</h2>
+      <p class="section-subtitle">将纹样以阴刻工艺呈现于圆肚白瓷瓶之上，感受传统纹样与器形的交融。</p>
+      <div class="vase-showcase">
+        <div class="vase-frame">
+          <img id="vaseImg" class="vase-img" alt="纹样刻在陶瓷瓶上" loading="lazy">
+        </div>
+        <div class="vase-info">
+          <div class="vase-meta">
+            <div><span>器型</span><b>白瓷梅瓶</b></div>
+            <div><span>工艺</span><b>刻花 · 釉下彩</b></div>
+            <div><span>尺寸</span><b>高 38cm · 腹径 22cm</b></div>
+          </div>
+          <p class="vase-desc" id="vaseDesc"></p>
+          <button class="ghost-btn vase-download" id="btnVaseDownload">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            下载器物效果图
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== 相似纹样推荐 ====== -->
+    <section class="similar-section" id="similarSection">
+      <h2 class="section-title">相似纹样推荐</h2>
+      <div class="similar-grid" id="similarGrid"></div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="brand">
+          <span class="brand-mark">
+            <img src="assets/logo.png" alt="匠心铸梦" height="20" />
+          </span>
+          <span class="brand-text">陶泥纹创数字平台</span>
+        </div>
+        <p class="footer-line">把贵州十七万平方公里上的针线，<br/>织成可以被世界使用的纹样。</p>
+      </div>
+      <div class="footer-cols">
+        <div><h4>纹样库</h4><a>苗族纹样</a><a>蓝白纹样</a><a>器饰纹样</a><a>布依纹样</a></div>
+        <div><h4>服务</h4><a>品牌定制</a><a>学术授权</a><a>图案授权</a><a>教育合作</a></div>
+        <div><h4>关于</h4><a>团队</a><a>田野记录</a><a>媒体报道</a><a>联系方式</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 陶泥纹创数字平台 Guizhou Pattern Library.</div>
+  </footer>
+
+  <script src="data.js?v=18"></script>
+  <script src="config.js?v=7"></script>
+  <script src="api.js?v=9"></script>
+  <script src="detail.js?v=11"></script>
+</body>
+</html>
