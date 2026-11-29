@@ -1,0 +1,21 @@
+# 只把「后端代码 + 前端产物 dist/」打进镜像，其余全部排除
+.venv
+venv
+__pycache__
+*.pyc
+*.pyo
+_work
+scripts
+assets
+data.js
+*.db
+*.db-journal
+*.log
+.idea
+.workbuddy
+.env
+Procfile
+start.sh
+DEPLOY.md
+Dockerfile
+.dockerignore

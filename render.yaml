@@ -1,0 +1,27 @@
+# Render 蓝图（Blueprint）：在 Render 选 “New → Blueprint” 指向本仓库即可一键建服务
+# 文档：https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: wenxuge
+    runtime: docker
+    plan: free
+    region: singapore           # 新加坡节点，国内访问最快
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/patterns
+    autoDeploy: true
+    envVars:
+      - key: WX_SECRET
+        generateValue: true     # Render 自动生成随机密钥，不用你手填
+      - key: WX_ADMIN_KEY
+        generateValue: true
+      - key: WX_DB
+        value: /data/wenxuge.db
+
+    # ---- 持久化磁盘（可选，需要付费套餐）----
+    # 免费套餐不支持磁盘：容器重启/重新部署后，/data 里的用户与订单数据会重置
+    # （纹样数据会自动从 dist/data.js 重新播种，页面展示不受影响）。
+    # 想长期保存用户/订单数据，升级付费套餐后取消下面 4 行注释：
+    # disk:
+    #   name: wenxuge-data
+    #   mountPath: /data
+    #   sizeGB: 1

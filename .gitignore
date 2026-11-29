@@ -1,0 +1,35 @@
+# ---------- Python 虚拟环境 ----------
+/.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# ---------- 本地数据：务必不要提交！ ----------
+# wenxuge.db 含用户账号（密码哈希）、真实订单与留言
+*.db
+*.db-journal
+*.sqlite3
+
+# ---------- 本地工作目录 / 日志 ----------
+/_work/
+*.log
+
+# ---------- 原始素材：约 400MB，且部署不需要（站点用的是 dist/assets/） ----------
+# 注意前面的斜杠：只排除根目录的 assets，不影响 dist/assets/
+/assets/
+
+# ---------- IDE / 本地工具 ----------
+/.idea/
+/.workbuddy/
+.env
+
+
+dist/
+uploads/
+
+.env.*
+.DS_Store
+
+# ---------- 说明 ----------
+# dist/ 是前端构建产物，Render 部署时由 Dockerfile 直接 COPY，因此必须提交（约 75MB）。
+# 若以后想把原始素材也纳入版本管理，删掉上面的 “/assets/” 一行即可（仓库会涨到 400MB+）。
