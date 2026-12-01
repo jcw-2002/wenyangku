@@ -18,6 +18,7 @@ from pydantic import BaseModel
 from typing import Optional
 
 from db import init_db, get_conn, now, now_utc_iso, gen_order_no
+from pay_router import create_pay_router
 
 SECRET = os.environ.get('WX_SECRET', 'wenxuge-secret-2026')
 ALGO = 'HS256'
@@ -1170,12 +1171,23 @@ STATUS_UNPAID = '待支付'
 STATUS_PAID = '已支付'
 STATUS_SHIPPED = '已发货'
 STATUS_DONE = '已完成'
+STATUS_REFUNDED = '已退款'
 SHOP_STATUSES = (STATUS_UNPAID, STATUS_PAID, STATUS_SHIPPED, STATUS_DONE)
+PAY_CHANNEL_TEXT = {'wechat': '微信支付', 'alipay': '支付宝'}
 
 
 def _shop_order_out(conn, row):
-    """订单行 → 前端结构：明细、金额文案、店铺名。"""
+    """订单行 → 前端结构：明细、金额文案、店铺名、支付信息。"""
     d = dict(row)
+    # 收银台令牌只在支付相关接口按需下发，列表/商家视图不返回
+    d.pop('pay_token', None)
+    d['amount_cents'] = d.get('amount_cents') or d.get('total_amount') or 0
+    if d.get('status') == STATUS_REFUNDED:
+        d['pay_status'] = 'refunded'
+    elif not d.get('pay_status'):
+        d['pay_status'] = ('paid' if d.get('status') in (STATUS_PAID, STATUS_SHIPPED, STATUS_DONE)
+                           else 'pending')
+    d['pay_channel_text'] = PAY_CHANNEL_TEXT.get(d.get('pay_channel'), '')
     item_rows = conn.execute(
         '''SELECT id, product_id, product_name, product_image, price, quantity, merchant_id, reviewed
            FROM shop_order_items WHERE order_id=? ORDER BY id''', (row['id'],)
@@ -1361,13 +1373,14 @@ def pay_shop_order(oid: int, user=Depends(require_user)):
         if row['user_id'] != user['id']:
             raise HTTPException(403, '只能支付自己的订单')
         if row['status'] == STATUS_UNPAID:
+            # 老收银台（#pay/{id}）也同步 pay_status，避免「我的订单」资金状态与履约状态不一致
             if row['merchant_id'] is None:
                 # 自营订单没有商家后台可点发货，支付后由平台直接置为「已发货」，
                 # 这样买家可以继续走「确认收货」，演示链路才完整。
-                conn.execute('UPDATE shop_orders SET status=?, paid_at=?, shipped_at=? WHERE id=?',
+                conn.execute("UPDATE shop_orders SET status=?, paid_at=?, shipped_at=?, pay_status='paid' WHERE id=?",
                              (STATUS_SHIPPED, now(), now(), oid))
             else:
-                conn.execute('UPDATE shop_orders SET status=?, paid_at=? WHERE id=?',
+                conn.execute("UPDATE shop_orders SET status=?, paid_at=?, pay_status='paid' WHERE id=?",
                              (STATUS_PAID, now(), oid))
         elif row['status'] not in (STATUS_PAID, STATUS_SHIPPED, STATUS_DONE):
             raise HTTPException(400, '当前订单状态不能支付')
@@ -1534,6 +1547,16 @@ def admin_overview(_=Depends(require_admin)):
     }
     conn.close()
     return data
+
+
+# ---------------- 聚合收银台二维码（演示支付，详见 pay_router.py） ----------------
+# 复用现有 require_user / require_admin / 商城下单函数，不重复实现金额与库存逻辑
+app.include_router(create_pay_router(
+    require_user=require_user,
+    require_admin=require_admin,
+    create_order=create_shop_order,
+    order_out=_shop_order_out,
+))
 
 
 # ---------------- 静态站点托管（必须放在 API 路由之后） ----------------

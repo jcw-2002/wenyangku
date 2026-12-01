@@ -8,8 +8,9 @@
 """
 import os
 import re
-import sqlite3
 import json
+import sqlite3
+import secrets
 from decimal import Decimal, ROUND_HALF_UP
 from datetime import datetime, timezone
 
@@ -158,8 +159,14 @@ CREATE TABLE IF NOT EXISTS shop_orders (
     receiver_phone TEXT NOT NULL,
     address        TEXT NOT NULL,
     total_amount   INTEGER NOT NULL,     -- 分
-    status         TEXT NOT NULL DEFAULT '待支付',  -- 待支付/已支付/已发货/已完成
+    status         TEXT NOT NULL DEFAULT '待支付',  -- 待支付/已支付/已发货/已完成/已退款
     pay_request_id TEXT UNIQUE,          -- 幂等键，防重复提交
+    -- 聚合收银台（演示）支付字段：与 status 履约状态解耦，pay_status 只表示钱
+    amount_cents   INTEGER NOT NULL DEFAULT 0,     -- 应付金额（分），与 total_amount 同步
+    pay_status     TEXT NOT NULL DEFAULT 'pending',-- pending / paid / refunded
+    pay_channel    TEXT,                 -- wechat / alipay / NULL
+    transaction_id TEXT,                 -- 模拟第三方流水号 WX_DEMO_… / ALI_DEMO_…
+    pay_token      TEXT,                 -- 手机端收银台免登录令牌
     paid_at        TEXT,
     shipped_at     TEXT,
     completed_at   TEXT,
@@ -222,8 +229,14 @@ CREATE INDEX IF NOT EXISTS idx_suggestion_votes_user ON suggestion_votes(user_id
 
 
 def get_conn():
-    conn = sqlite3.connect(DB_PATH)
+    # timeout 只影响「抢写锁」的等待；WAL 下读不阻塞写、写不阻塞读，
+    # 电脑端每 2 秒轮询（读）与手机端确认支付（写）可以并发，不会 database is locked。
+    conn = sqlite3.connect(DB_PATH, timeout=10)
     conn.row_factory = sqlite3.Row
+    # 先设等待时长，再切 WAL：并发启动时切模式不会因瞬时锁而失败
+    conn.execute('PRAGMA busy_timeout=10000')
+    conn.execute('PRAGMA journal_mode=WAL')
+    conn.execute('PRAGMA synchronous=NORMAL')
     return conn
 
 
@@ -254,11 +267,36 @@ def _ensure_user_schema(conn):
     _ensure_columns(conn, 'users', {'role': "TEXT NOT NULL DEFAULT 'buyer'"})
 
 
+def _ensure_shop_order_schema(conn):
+    """兼容旧库：shop_orders 补齐聚合收银台所需字段（幂等，不破坏既有数据）。
+
+    既有 status 是「待支付/已支付/已发货/已完成」的履约状态，被商家发货、确认收货、
+    评论校验复用，不能改成英文三态；因此新增 pay_status 单独表示资金状态。
+    """
+    _ensure_columns(conn, 'shop_orders', {
+        'amount_cents': 'INTEGER NOT NULL DEFAULT 0',
+        'pay_status': "TEXT NOT NULL DEFAULT 'pending'",
+        'pay_channel': 'TEXT',
+        'transaction_id': 'TEXT',
+        'pay_token': 'TEXT',
+    })
+    # 老订单没有 amount_cents：用 total_amount 回填（同一单位「分」）
+    conn.execute('UPDATE shop_orders SET amount_cents=total_amount '
+                 'WHERE total_amount IS NOT NULL AND (amount_cents IS NULL OR amount_cents=0)')
+    # 老订单已支付/已发货/已完成但 pay_status 还是默认 pending 的，回填为 paid
+    conn.execute("UPDATE shop_orders SET pay_status='paid' "
+                 "WHERE pay_status='pending' AND status IN ('已支付','已发货','已完成')")
+    conn.execute("UPDATE shop_orders SET pay_status='refunded' WHERE status='已退款'")
+    conn.execute('CREATE INDEX IF NOT EXISTS idx_shop_orders_pay_status ON shop_orders(pay_status)')
+    conn.execute('CREATE INDEX IF NOT EXISTS idx_shop_orders_pay_token ON shop_orders(pay_token)')
+
+
 def init_db():
     conn = get_conn()
     conn.executescript(SCHEMA)
     _ensure_user_schema(conn)
     _ensure_comment_schema(conn)
+    _ensure_shop_order_schema(conn)
     conn.commit()
     # 仅当 patterns 为空时才导入，避免重复
     cur = conn.execute('SELECT COUNT(*) AS c FROM patterns')
@@ -483,6 +521,11 @@ def now_utc_iso():
 
 def gen_order_no():
     return 'WX' + datetime.now().strftime('%Y%m%d%H%M%S') + str(abs(hash(datetime.now())) % 1000).zfill(3)
+
+
+def gen_pay_token():
+    """手机端收银台免登录令牌：URL 安全随机串，无法被猜出。"""
+    return secrets.token_urlsafe(24)
 
 
 if __name__ == '__main__':

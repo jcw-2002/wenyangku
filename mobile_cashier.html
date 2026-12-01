@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#f6efe3" />
+<title>聚合收银台 | 陶泥纹创数字平台</title>
+<style>
+  :root {
+    --red-900:#5a0e0a; --red-700:#7a1410; --red-500:#b81d1d; --red-400:#e23a2e;
+    --paper:#f6efe3; --paper-2:#fbf6ec; --ink:#1f1410; --ink-2:#3a2620;
+    --muted:#8a6a5a; --line:#e6d8c4; --gold:#d6a64b; --gold-2:#b78236;
+    --shadow:0 10px 30px rgba(122,20,16,.12); --shadow-lg:0 24px 60px rgba(122,20,16,.18);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; padding: 18px 14px 34px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(1100px 420px at 50% -12%, #fffaf0 0%, rgba(255,250,240,0) 62%),
+      linear-gradient(180deg, #faf6ee 0%, #f3e9d8 100%);
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .brand { display: flex; align-items: center; gap: 9px; margin: 4px 0 14px; }
+  .brand-mark {
+    width: 30px; height: 30px; border-radius: 9px; flex: 0 0 auto;
+    background: linear-gradient(135deg, #e8c36a, #b78236);
+    color: #1a1206; font-weight: 800; font-size: 15px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .brand-text { font-size: 13.5px; letter-spacing: .5px; color: var(--ink-2); font-weight: 600; }
+
+  .card {
+    width: 100%; max-width: 430px; background: #fff; border: 1px solid var(--line);
+    border-radius: 18px; box-shadow: var(--shadow-lg); overflow: hidden;
+  }
+  .card-head {
+    padding: 15px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: linear-gradient(135deg, #7a1410, #b81d1d); color: #fff;
+  }
+  .card-head h1 { margin: 0; font-size: 15.5px; font-weight: 700; letter-spacing: .5px; }
+  .env {
+    font-size: 11px; padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+    background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.28);
+  }
+  .card-body { padding: 20px 18px 22px; }
+
+  .amount-label { margin: 0; text-align: center; font-size: 12.5px; color: var(--muted); }
+  .amount { margin: 4px 0 0; text-align: center; font-size: 40px; font-weight: 800; color: var(--red-500); line-height: 1.1; letter-spacing: -.5px; }
+  .amount i { font-style: normal; font-size: 20px; margin-right: 3px; }
+  .order-no { margin: 6px 0 0; text-align: center; font-size: 11.5px; color: var(--muted); word-break: break-all; }
+
+  .summary {
+    margin: 16px 0 0; border-radius: 12px; background: var(--paper-2);
+    border: 1px solid var(--line); padding: 12px 14px;
+  }
+  .sum-row { display: flex; justify-content: space-between; gap: 12px; font-size: 12.5px; color: var(--muted); padding: 4px 0; }
+  .sum-row b { color: var(--ink-2); font-weight: 600; text-align: right; word-break: break-all; }
+  .sum-items { margin: 8px 0 0; padding: 8px 0 0; border-top: 1px dashed var(--line); }
+  .sum-item { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; color: var(--ink-2); padding: 3px 0; }
+  .sum-item span:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sum-item em { font-style: normal; color: var(--red-500); font-weight: 600; }
+
+  .pay-title { margin: 18px 0 8px; font-size: 13px; color: var(--ink-2); font-weight: 600; }
+  .channels { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .channel {
+    position: relative; display: flex; align-items: center; gap: 9px;
+    padding: 13px 12px; border-radius: 12px; cursor: pointer;
+    border: 1.5px solid var(--line); background: #fff; transition: all .18s;
+  }
+  .channel input { position: absolute; opacity: 0; pointer-events: none; }
+  .channel .ico {
+    width: 26px; height: 26px; border-radius: 8px; flex: 0 0 auto;
+    display: flex; align-items: center; justify-content: center; color: #fff;
+    font-size: 13px; font-weight: 700;
+  }
+  .channel[data-ch="wechat"] .ico { background: linear-gradient(135deg, #4ec97e, #22a060); }
+  .channel[data-ch="alipay"] .ico { background: linear-gradient(135deg, #4ba3ff, #1677ff); }
+  .channel b { font-size: 13.5px; color: var(--ink); font-weight: 600; }
+  .channel .rec {
+    display: none; margin-left: auto; font-size: 10px; padding: 2px 6px; border-radius: 999px;
+    color: #a9761a; background: rgba(214,166,75,.18); white-space: nowrap;
+  }
+  .channel.on[data-ch="wechat"] { border-color: #22a060; background: rgba(34,160,96,.06); box-shadow: 0 6px 16px rgba(34,160,96,.14); }
+  .channel.on[data-ch="alipay"] { border-color: #1677ff; background: rgba(22,119,255,.05); box-shadow: 0 6px 16px rgba(22,119,255,.14); }
+  .channel.on .rec { display: inline-block; }
+
+  .pay-btn {
+    width: 100%; margin-top: 18px; padding: 14px 0; border: 0; border-radius: 12px;
+    background: var(--red-500); color: #fff; font-size: 16px; font-weight: 700;
+    font-family: inherit; cursor: pointer; box-shadow: 0 10px 22px rgba(184,29,29,.24);
+    transition: transform .15s, opacity .2s;
+  }
+  .pay-btn:active { transform: translateY(1px); }
+  .pay-btn:disabled { opacity: .6; box-shadow: none; }
+  .tip { margin: 12px 0 0; text-align: center; font-size: 11.5px; color: var(--muted); line-height: 1.7; }
+
+  .state { padding: 34px 18px 30px; text-align: center; }
+  .state .spinner {
+    width: 30px; height: 30px; margin: 0 auto 14px; border-radius: 50%;
+    border: 3px solid rgba(184,29,29,.18); border-top-color: var(--red-500);
+    animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .state p { margin: 0; font-size: 13px; color: var(--muted); }
+  .state .btn-line { margin-top: 16px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .state button, .state a.link-btn {
+    padding: 10px 20px; border-radius: 10px; font-size: 13.5px; font-family: inherit;
+    border: 1px solid var(--line); background: #fff; color: var(--ink-2);
+    text-decoration: none; cursor: pointer;
+  }
+  .state a.link-btn.primary { background: var(--red-500); border-color: var(--red-500); color: #fff; }
+
+  .receipt { padding: 26px 18px 24px; text-align: center; }
+  .check {
+    width: 62px; height: 62px; margin: 0 auto 14px; border-radius: 50%;
+    background: rgba(34,160,96,.12); color: #22a060;
+    display: flex; align-items: center; justify-content: center; font-size: 32px;
+  }
+  .receipt h2 { margin: 0 0 6px; font-size: 19px; color: var(--ink); }
+  .receipt .amount { font-size: 32px; margin-bottom: 4px; }
+  .meta {
+    margin-top: 16px; text-align: left; border-radius: 12px; padding: 12px 14px;
+    background: var(--paper-2); border: 1px solid var(--line);
+    font-size: 12.5px; color: var(--muted); line-height: 2; word-break: break-all;
+  }
+  .meta b { color: var(--ink); font-weight: 600; }
+  .receipt .tip { margin-top: 14px; }
+  .foot { margin-top: 16px; font-size: 11px; color: #a08b78; text-align: center; }
+  @media (max-width: 360px) {
+    .amount { font-size: 34px; }
+    .channels { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <div class="brand">
+    <span class="brand-mark">陶</span>
+    <span class="brand-text">陶泥纹创数字平台 · 聚合收银台</span>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h1>订单支付</h1>
+      <span class="env">演示环境</span>
+    </div>
+    <div id="view">
+      <div class="state"><div class="spinner"></div><p>正在加载订单信息…</p></div>
+    </div>
+  </div>
+
+  <p class="foot">本页面仅用于比赛演示，不会发生真实扣款</p>
+
+<script src="config.js?v=7"></script>
+<script src="api.js?v=9"></script>
+<script>
+(function () {
+  var view = document.getElementById('view');
+  var qs = new URLSearchParams(location.search);
+  var orderNo = (qs.get('order_no') || '').trim();
+  var token = (qs.get('token') || '').trim();
+  var state = { data: null, channel: '', paying: false };
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function money(cents) { return window.gzMoney ? gzMoney(cents) : String((Number(cents) || 0) / 100); }
+  function channelText(ch) { return { wechat: '微信支付', alipay: '支付宝' }[ch] || '—'; }
+
+  function showError(msg) {
+    view.innerHTML = '<div class="state"><p>' + esc(msg) + '</p>'
+      + '<div class="btn-line">'
+      +   '<button type="button" id="retry">重新加载</button>'
+      +   '<a class="link-btn primary" href="shop.html#orders">查看我的订单</a>'
+      + '</div></div>';
+    var btn = document.getElementById('retry');
+    if (btn) btn.addEventListener('click', function () { location.reload(); });
+  }
+
+  // ---------------- 渲染：待支付（选择渠道） ----------------
+  function renderPending(d) {
+    var itemsHtml = (d.items || []).map(function (it) {
+      return '<div class="sum-item"><span>' + esc(it.name) + ' × ' + esc(it.quantity) + '</span>'
+        + '<em>¥' + esc(it.line_total_text) + '</em></div>';
+    }).join('');
+
+    view.innerHTML = ''
+      + '<div class="card-body">'
+      +   '<p class="amount-label">应付金额</p>'
+      +   '<p class="amount"><i>¥</i>' + esc(d.amount_text || money(d.amount_cents)) + '</p>'
+      +   '<p class="order-no">订单号 ' + esc(d.order_no) + '</p>'
+      +   '<div class="summary">'
+      +     '<div class="sum-row"><span>收款方</span><b>' + esc(d.merchant_name || '陶泥纹创数字平台') + '</b></div>'
+      +     '<div class="sum-row"><span>商品</span><b>' + esc(d.summary) + '</b></div>'
+      +     '<div class="sum-row"><span>收货人</span><b>' + esc((d.receiver_masked || '') + ' ' + (d.phone_masked || '')) + '</b></div>'
+      +     (itemsHtml ? '<div class="sum-items">' + itemsHtml + '</div>' : '')
+      +   '</div>'
+      +   '<p class="pay-title">选择支付方式</p>'
+      +   '<div class="channels" id="channels">'
+      +     '<label class="channel' + (state.channel === 'wechat' ? ' on' : '') + '" data-ch="wechat">'
+      +       '<input type="radio" name="channel" value="wechat"' + (state.channel === 'wechat' ? ' checked' : '') + ' />'
+      +       '<span class="ico">微</span><b>微信支付</b><span class="rec" id="recW">推荐</span>'
+      +     '</label>'
+      +     '<label class="channel' + (state.channel === 'alipay' ? ' on' : '') + '" data-ch="alipay">'
+      +       '<input type="radio" name="channel" value="alipay"' + (state.channel === 'alipay' ? ' checked' : '') + ' />'
+      +       '<span class="ico">支</span><b>支付宝</b><span class="rec" id="recA">推荐</span>'
+      +     '</label>'
+      +   '</div>'
+      +   '<p class="tip" id="envTip"></p>'
+      +   '<button type="button" class="pay-btn" id="payBtn">确认支付 ¥' + esc(d.amount_text || money(d.amount_cents)) + '</button>'
+      +   '<p class="tip">点击「确认支付」即模拟支付成功，仅用于比赛演示</p>'
+      + '</div>';
+
+    paintEnvTip();
+    Array.prototype.forEach.call(document.querySelectorAll('.channel'), function (el) {
+      el.addEventListener('click', function () {
+        state.channel = el.dataset.ch;
+        Array.prototype.forEach.call(document.querySelectorAll('.channel'), function (x) {
+          x.classList.toggle('on', x === el);
+        });
+      });
+    });
+    document.getElementById('payBtn').addEventListener('click', submitPay);
+  }
+
+  function paintEnvTip() {
+    var ua = navigator.userAgent || '';
+    var tip = document.getElementById('envTip');
+    if (!tip) return;
+    if (/MicroMessenger/i.test(ua)) {
+      tip.textContent = '检测到微信环境，已为你选中【微信支付】';
+    } else if (/AlipayClient/i.test(ua)) {
+      tip.textContent = '检测到支付宝环境，已为你选中【支付宝支付】';
+    } else {
+      tip.textContent = '可使用微信或支付宝扫码/打开的任意浏览器完成演示支付';
+    }
+  }
+
+  // ---------------- 渲染：已支付 / 已退款 ----------------
+  function renderReceipt(d) {
+    var paid = d.status === 'paid';
+    var chText = d.pay_channel_text || channelText(d.pay_channel);
+    view.innerHTML = ''
+      + '<div class="receipt">'
+      +   '<div class="check">' + (paid ? '✓' : '↩') + '</div>'
+      +   '<h2>' + (paid ? '支付成功' : '订单已退款') + '</h2>'
+      +   '<p class="amount"><i>¥</i>' + esc(d.amount_text || money(d.amount_cents)) + '</p>'
+      +   '<div class="meta">'
+      +     '订单号：<b>' + esc(d.order_no) + '</b><br/>'
+      +     (paid
+              ? '支付方式：<b>' + esc(chText || '—') + '</b><br/>'
+                + '交易流水号：<b>' + esc(d.transaction_id || '—') + '</b><br/>'
+                + '支付时间：<b>' + esc(d.paid_at || '—') + '</b>'
+              : '状态：<b>已退款</b><br/>该订单款项已退回，无需再次支付')
+      +   '</div>'
+      +   '<p class="tip">' + (paid
+            ? '本页面为演示环境，未发生真实资金变动'
+            : '如对退款有疑问，请联系店铺客服') + '</p>'
+      + '</div>';
+  }
+
+  // ---------------- 交互 ----------------
+  async function submitPay() {
+    if (state.paying) return;
+    if (!state.channel) { if (window.gzToast) gzToast('请先选择微信支付或支付宝'); return; }
+    state.paying = true;
+    var btn = document.getElementById('payBtn');
+    var label = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = '支付处理中…'; }
+    try {
+      var res = await gzApi('/pay/cashier/' + encodeURIComponent(orderNo)
+        + '/confirm?token=' + encodeURIComponent(token),
+        { method: 'POST', body: { pay_channel: state.channel } });
+      state.data = res;
+      renderReceipt({
+        status: 'paid',
+        order_no: res.order_no || orderNo,
+        amount_cents: res.amount_cents,
+        amount_text: res.amount_text,
+        pay_channel: res.pay_channel,
+        pay_channel_text: res.pay_channel_text,
+        transaction_id: res.transaction_id,
+        paid_at: res.paid_at
+      });
+    } catch (err) {
+      state.paying = false;
+      if (btn) { btn.disabled = false; btn.textContent = label; }
+      alert('支付失败：' + err.message);
+      // 可能已经被支付过，重新拉一次状态
+      load(true);
+    }
+  }
+
+  async function load(soft) {
+    if (!orderNo || !token) {
+      showError('收银台链接不完整，请回到订单页重新打开');
+      return;
+    }
+    if (!soft) {
+      view.innerHTML = '<div class="state"><div class="spinner"></div><p>正在加载订单信息…</p></div>';
+    }
+    try {
+      var d = await gzApi('/pay/cashier/' + encodeURIComponent(orderNo)
+        + '?token=' + encodeURIComponent(token));
+      state.data = d;
+      if (d.status === 'paid' || d.status === 'refunded') {
+        renderReceipt(d);
+      } else {
+        renderPending(d);
+      }
+    } catch (err) {
+      showError(err.message || '订单加载失败，请稍后重试');
+    }
+  }
+
+  // UA 识别：微信内推荐微信、支付宝内推荐支付宝；普通浏览器不预选，自由切换
+  var ua = navigator.userAgent || '';
+  if (/MicroMessenger/i.test(ua)) state.channel = 'wechat';
+  else if (/AlipayClient/i.test(ua)) state.channel = 'alipay';
+  else state.channel = '';
+
+  load(false);
+})();
+</script>
+</body>
+</html>

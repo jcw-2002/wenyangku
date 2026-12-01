@@ -53,7 +53,8 @@
     }).replace(/\//g, '-');
   }
   function statusClass(st) {
-    return { '待支付': 's-wait', '已支付': 's-paid', '已发货': 's-ship', '已完成': 's-done' }[st] || 's-wait';
+    return { '待支付': 's-wait', '已支付': 's-paid', '已发货': 's-ship',
+             '已完成': 's-done', '已退款': 's-refund' }[st] || 's-wait';
   }
 
   /* ================= 顶部区域 ================= */
@@ -286,6 +287,143 @@
     }
   }
 
+  /* ================= 聚合收银台二维码（电脑端） ================= */
+  var payqrMask = document.getElementById('payqrMask');
+  var payqrBody = document.getElementById('payqrBody');
+  var payqrTimer = null;
+  var payqrState = null;
+
+  function cashierUrl(path) {
+    if (!path) return '';
+    if (/^https?:\/\//i.test(path)) return path;
+    return window.location.origin + path;
+  }
+
+  function stopPayPoll() {
+    if (payqrTimer) { clearInterval(payqrTimer); payqrTimer = null; }
+  }
+
+  function closePayModal() {
+    stopPayPoll();
+    payqrMask.classList.remove('open');
+    payqrMask.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  function openPayModal(order) {
+    payqrState = order || {};
+    payqrMask.classList.add('open');
+    payqrMask.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    stopPayPoll();
+    var st = payqrState.status_code || payqrState.status || 'pending';
+    if (st === 'paid') { paintPaid(payqrState); return; }
+    if (st === 'refunded') { paintRefunded(payqrState); return; }
+    paintWaiting(payqrState);
+    startPayPoll();
+  }
+
+  function paintWaiting(order) {
+    var url = cashierUrl(order.cashier_path);
+    payqrBody.innerHTML = ''
+      + '<h2 class="payqr-title">聚合收银台</h2>'
+      + '<p class="payqr-sub">微信 / 支付宝 扫码支付 · 演示环境</p>'
+      + '<p class="payqr-amount"><i>¥</i>' + esc(order.amount_text || money(order.amount_cents)) + '</p>'
+      + '<p class="payqr-order">订单号 ' + esc(order.order_no || '') + '</p>'
+      + '<div class="payqr-qr" id="payqrQr"><span class="payqr-tip">二维码生成中…</span></div>'
+      + '<p class="payqr-hint">请用手机扫码，在收银台选择【微信支付】或【支付宝支付】</p>'
+      + '<p class="payqr-tip">手机与电脑需在同一网络；单人调试可用下方备用按钮</p>'
+      + '<div class="payqr-status" id="payqrStatus"><span class="dot"></span><span>等待扫码支付…</span></div>'
+      + '<div class="payqr-actions">'
+      +   '<a class="payqr-btn ghost" href="' + esc(url) + '" target="_blank" rel="noopener">在新窗口打开收银台（演示备用）</a>'
+      +   '<a class="payqr-btn ghost" href="shop.html#orders">稍后支付 · 去我的订单</a>'
+      + '</div>';
+
+    var box = document.getElementById('payqrQr');
+    if (!box) return;
+    if (!url) {
+      box.innerHTML = '<span class="payqr-tip">缺少收银台地址，请到订单页重新打开</span>';
+      return;
+    }
+    if (!window.QRCode) {
+      box.innerHTML = '<span class="payqr-tip">二维码库未加载，请用备用按钮打开</span>';
+      return;
+    }
+    box.innerHTML = '';
+    try {
+      new QRCode(box, {
+        text: url, width: 196, height: 196,
+        colorDark: '#1f1410', colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    } catch (e) {
+      box.innerHTML = '<span class="payqr-tip">二维码生成失败，请用备用按钮打开</span>';
+    }
+  }
+
+  function paintPaid(order) {
+    stopPayPoll();
+    var channelText = order.pay_channel_text
+      || { wechat: '微信支付', alipay: '支付宝' }[order.pay_channel] || '';
+    payqrBody.innerHTML = ''
+      + '<div class="payqr-success">'
+      +   '<div class="payqr-check">✓</div>'
+      +   '<h3>支付成功 ✅</h3>'
+      +   '<p class="payqr-amount"><i>¥</i>' + esc(order.amount_text || money(order.amount_cents)) + '</p>'
+      +   '<div class="payqr-meta">'
+      +     '订单号：<b>' + esc(order.order_no || '') + '</b><br/>'
+      +     '支付方式：<b>' + esc(channelText || '—') + '</b><br/>'
+      +     '交易流水号：<b>' + esc(order.transaction_id || '—') + '</b><br/>'
+      +     '支付时间：<b>' + esc(order.paid_at || '—') + '</b>'
+      +   '</div>'
+      +   '<div class="payqr-actions">'
+      +     '<a class="payqr-btn" href="shop.html#orders">查看我的订单</a>'
+      +     '<button type="button" class="payqr-btn ghost" id="payqrDone">关闭</button>'
+      +   '</div>'
+      + '</div>';
+    var done = document.getElementById('payqrDone');
+    if (done) done.addEventListener('click', closePayModal);
+  }
+
+  function paintRefunded(order) {
+    stopPayPoll();
+    payqrBody.innerHTML = ''
+      + '<div class="payqr-success">'
+      +   '<div class="payqr-check">↩</div>'
+      +   '<h3>订单已退款</h3>'
+      +   '<p class="payqr-amount"><i>¥</i>' + esc(order.amount_text || money(order.amount_cents)) + '</p>'
+      +   '<div class="payqr-status refunded">该订单已退款，无需再次支付</div>'
+      +   '<div class="payqr-actions">'
+      +     '<a class="payqr-btn ghost" href="shop.html#orders">查看我的订单</a>'
+      +   '</div>'
+      + '</div>';
+  }
+
+  function startPayPoll() {
+    stopPayPoll();
+    payqrTimer = setInterval(async function () {
+      var order = payqrState;
+      if (!order || !order.order_no) return;
+      try {
+        var d = await gzApi('/pay/orders/' + encodeURIComponent(order.order_no));
+        var st = d.status_code || d.pay_status || 'pending';
+        if (st === 'paid') { payqrState = d; paintPaid(d); }
+        else if (st === 'refunded') { payqrState = d; paintRefunded(d); }
+      } catch (err) {
+        // 轮询失败（网络抖动）下一轮继续；登录失效才停止
+        if (isLoginError(err)) stopPayPoll();
+      }
+    }, 2000);
+  }
+
+  document.getElementById('payqrClose').addEventListener('click', closePayModal);
+  payqrMask.addEventListener('click', function (e) {
+    if (e.target === payqrMask) closePayModal();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && payqrMask.classList.contains('open')) closePayModal();
+  });
+
   /* ================= 结算 ================= */
   async function renderCheckout() {
     view.innerHTML = '<p class="shop-loading">结算信息加载中...</p>';
@@ -366,7 +504,8 @@
 
       var requestId = 'so-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
       try {
-        var d = await gzApi('/shop/orders', {
+        // 走聚合收银台：后端按数据库单价重新算钱，返回 order_no / pay_token / 收银台路径
+        var d = await gzApi('/pay/orders', {
           method: 'POST',
           body: {
             cart_item_ids: sel.map(function (i) { return i.id; }),
@@ -377,7 +516,8 @@
           }
         });
         await loadCart().catch(function () {});
-        location.hash = '#pay/' + d.order.id;
+        location.hash = '#cart';
+        openPayModal(d);
       } catch (err) {
         tip.textContent = '下单失败：' + err.message;
         submit.disabled = false;
@@ -501,7 +641,8 @@
 
   function orderActionsHtml(order) {
     if (order.status === '待支付') {
-      return '<button type="button" class="mbtn primary" data-act="goto-pay" data-id="' + order.id + '">去支付</button>';
+      return '<button type="button" class="mbtn primary" data-act="goto-pay" data-id="' + order.id
+        + '" data-order-no="' + esc(order.order_no || '') + '">去支付</button>';
     }
     if (order.status === '已支付') {
       return '<span class="ord-hint">等待商家发货</span>';
@@ -509,13 +650,17 @@
     if (order.status === '已发货') {
       return '<button type="button" class="mbtn primary" data-act="confirm-receipt" data-id="' + order.id + '">确认收货</button>';
     }
+    if (order.status === '已退款') {
+      return '<span class="ord-hint">已退款</span>';
+    }
     return '<span class="ord-hint">交易已完成</span>';
   }
 
   async function renderOrders() {
     view.innerHTML = '<p class="shop-loading">订单加载中...</p>';
     try {
-      var d = await gzApi('/shop/orders');
+      // 聚合收银台订单接口：额外返回 pay_status / 支付渠道 / 交易流水号
+      var d = await gzApi('/pay/my-orders');
       state.orders = (d && d.items) || [];
     } catch (err) {
       if (isLoginError(err)) { goLogin(); return; }
@@ -535,6 +680,11 @@
             + '<div class="order-top"><span class="order-no">订单号 ' + esc(o.order_no) + '</span>'
             +   '<span class="order-status ' + statusClass(o.status) + '">' + esc(o.status) + '</span></div>'
             + '<div class="order-items">' + orderItemsHtml(o) + '</div>'
+            + (o.pay_status && o.pay_status !== 'pending'
+              ? '<div class="ord-pay">支付方式 <b>' + esc(o.pay_channel_text || '—') + '</b>'
+                + ' · 交易号 <b>' + esc(o.transaction_id || '—') + '</b>'
+                + ' · 支付时间 <b>' + esc(o.paid_at || '—') + '</b></div>'
+              : '')
             + '<div class="order-bottom">'
             +   '<div class="order-addr">收货：' + esc(o.receiver_name) + ' ' + esc(o.receiver_phone) + '<br/>' + esc(o.address) + '</div>'
             +   '<div class="order-tail"><div class="order-total">合计 <b>¥' + esc(o.total_text) + '</b></div>'
@@ -896,7 +1046,23 @@
       location.hash = '#checkout';
       return;
     }
-    if (act === 'goto-pay') { location.hash = '#pay/' + id; return; }
+    if (act === 'goto-pay') {
+      // 待支付订单重新弹出聚合二维码；老订单若无 pay_token 则回退到原模拟收银台
+      var found = state.orders.filter(function (o) { return o.id === id; })[0];
+      if (found && found.cashier_path) { openPayModal(found); return; }
+      var orderNo = el.dataset.orderNo || '';
+      if (orderNo) {
+        try {
+          var payData = await gzApi('/pay/orders/' + encodeURIComponent(orderNo));
+          if (payData.cashier_path && (payData.status_code === 'pending')) {
+            openPayModal(payData);
+            return;
+          }
+        } catch (err) { /* 忽略，走旧收银台 */ }
+      }
+      location.hash = '#pay/' + id;
+      return;
+    }
     if (act === 'confirm-receipt') {
       if (!confirm('确认已经收到货了吗？确认后订单完成。')) return;
       el.disabled = true;

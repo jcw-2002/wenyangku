@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>商家后台 | 陶泥纹创数字平台</title>
   <link rel="stylesheet" href="styles.css?v=28" />
-  <link rel="stylesheet" href="shop.css?v=3" />
+  <link rel="stylesheet" href="shop.css?v=4" />
 </head>
 <body>
   <!-- 顶部导航 -->
@@ -123,8 +123,18 @@
     </div>
   </div>
 
+  <!-- 聚合收银台二维码弹窗（电脑端轮询，手机扫码后自动变支付成功） -->
+  <div class="payqr-mask" id="payqrMask" aria-hidden="true">
+    <div class="payqr-modal" role="dialog" aria-modal="true" aria-label="聚合收银台">
+      <button class="payqr-close" id="payqrClose" aria-label="关闭">&times;</button>
+      <div id="payqrBody"></div>
+    </div>
+  </div>
+
   <script src="config.js?v=7"></script>
   <script src="api.js?v=9"></script>
-  <script src="shop.js?v=3"></script>
+  <!-- 本地二维码库（不依赖外网 CDN，比赛现场断网也能出码） -->
+  <script src="qrcode.min.js?v=1"></script>
+  <script src="shop.js?v=4"></script>
 </body>
 </html>

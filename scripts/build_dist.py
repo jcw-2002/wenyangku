@@ -15,6 +15,8 @@ STATIC_FILES = [
     "index.html", "detail.html", "admin.html", "product.html",
     # 商家后台：购物车/结算/收银台/我的订单后续都挂在 shop.html 的 hash 路由上
     "shop.html", "shop.css", "shop.js", "shop-entry.js",
+    # 聚合收银台：手机扫码打开的独立页面 + 本地二维码库（断网也能出码）
+    "mobile_cashier.html", "qrcode.min.js",
     # qrcode.html 已无二维码，只保留一个自动跳回首页的空壳：
     # 静态托管是覆盖式上传、不删旧文件，靠同名覆盖才能让线上残留的旧扫码页失效。
     "qrcode.html",

@@ -29,6 +29,10 @@
   .badge.pending { background:rgba(214,166,75,.2); color:#ffd98a; }
   .badge.approved { background:rgba(60,180,110,.18); color:#7ee2a8; }
   .badge.rejected { background:rgba(226,58,46,.18); color:#ffb3ac; }
+  .badge.paid { background:rgba(60,180,110,.18); color:#7ee2a8; }
+  .badge.refunded { background:rgba(226,58,46,.18); color:#ffb3ac; }
+  .chan { font-size:12px; color:#c9d6f2; }
+  .sub-actions { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
   .act { display:flex; gap:6px; }
   .act button { padding:5px 12px; border-radius:6px; border:1px solid #3a4c7c; background:#1c2a52; color:#dbe6ff; cursor:pointer; font-size:12px; }
   .act button.ok { background:#2f7d4f; border-color:#2f7d4f; color:#fff; }
@@ -60,7 +64,28 @@
     <div id="merchants"><div class="empty">加载中...</div></div>
   </section>
 
-  <section><h2>商城订单</h2><div id="shopOrders"></div></section>
+  <section>
+    <h2>订单管理 · 聚合收银台（演示支付）</h2>
+    <div class="top" style="margin-bottom:12px;">
+      <select id="pStatus" onchange="loadPayOrders()">
+        <option value="">全部资金状态</option>
+        <option value="pending">待支付</option>
+        <option value="paid">已支付</option>
+        <option value="refunded">已退款</option>
+      </select>
+      <select id="pChannel" onchange="loadPayOrders()">
+        <option value="">全部支付方式</option>
+        <option value="wechat">微信支付</option>
+        <option value="alipay">支付宝</option>
+      </select>
+      <input id="pOrderNo" placeholder="订单号（支持模糊）" onkeydown="if(event.key==='Enter'){loadPayOrders();}" />
+      <button onclick="loadPayOrders()">筛选</button>
+      <span class="sub" style="margin:0;">「模拟退款」会把已支付订单标记为已退款，用于演示闭环</span>
+    </div>
+    <div id="payOrders"><div class="empty">加载中...</div></div>
+  </section>
+
+  <section><h2>商城订单（履约状态）</h2><div id="shopOrders"></div></section>
 
   <section><h2>版权订单</h2><div id="orders"></div></section>
   <section><h2>定制需求</h2><div id="customs"></div></section>
@@ -174,8 +199,91 @@ async function review(id, action){
   load();
 }
 
+/* ---------------- 订单管理 · 聚合收银台 ---------------- */
+const PAY_STATUS_LABEL = { pending: '待支付', paid: '已支付', refunded: '已退款' };
+const PAY_CHANNEL_LABEL = { wechat: '微信支付', alipay: '支付宝' };
+
+function payItemSummary(r) {
+  const items = r.items || [];
+  if (!items.length) return '—';
+  if (items.length === 1) return items[0].product_name + ' × ' + items[0].quantity;
+  return items[0].product_name + ' 等 ' + (r.item_count || items.length) + ' 件';
+}
+
+async function loadPayOrders() {
+  const el = document.getElementById('payOrders');
+  const q = new URLSearchParams();
+  const st = document.getElementById('pStatus').value;
+  const ch = document.getElementById('pChannel').value;
+  const no = document.getElementById('pOrderNo').value.trim();
+  if (st) q.set('status', st);
+  if (ch) q.set('pay_channel', ch);
+  if (no) q.set('order_no', no);
+
+  el.innerHTML = '<div class="empty">加载中...</div>';
+  let res;
+  try {
+    res = await fetch('/api/pay/admin/orders?' + q.toString(), { headers: { 'X-Admin-Key': adminKey() } });
+  } catch (e) {
+    el.innerHTML = '<div class="empty">加载失败：' + esc(e.message) + '</div>';
+    return;
+  }
+  if (!res.ok) { el.innerHTML = '<div class="empty">加载失败：' + esc(await res.text()) + '</div>'; return; }
+  const d = await res.json();
+  const rows = (d && d.items) || [];
+  if (!rows.length) { el.innerHTML = '<div class="empty">暂无符合条件的订单</div>'; return; }
+
+  let h = '<table><thead><tr>'
+    + '<th>订单号</th><th>用户</th><th>金额</th><th>资金状态</th><th>商品</th>'
+    + '<th>支付方式</th><th>交易流水号</th><th>支付时间</th><th>创建时间</th><th>操作</th>'
+    + '</tr></thead><tbody>';
+  for (const r of rows) {
+    const stCode = r.pay_status || r.status_code || 'pending';
+    const acts = stCode === 'paid'
+      ? '<button class="no" onclick="refundOrder(\'' + esc(r.order_no) + '\')">模拟退款</button>'
+      : '<span class="done">' + (stCode === 'refunded' ? '已退款' : '待支付') + '</span>';
+    h += '<tr>'
+      + '<td><pre>' + esc(r.order_no) + '</pre></td>'
+      + '<td>' + esc(r.user_name || r.user_account || ('用户#' + r.user_id))
+        + (r.user_account ? '<br/><span class="done">' + esc(r.user_account) + '</span>' : '') + '</td>'
+      + '<td>¥' + (Number(r.amount_cents || r.total_amount || 0) / 100).toFixed(2) + '</td>'
+      + '<td><span class="badge ' + esc(stCode) + '">' + esc(PAY_STATUS_LABEL[stCode] || stCode) + '</span>'
+        + '<br/><span class="done">' + esc(r.status || '') + '</span></td>'
+      + '<td>' + esc(payItemSummary(r)) + '</td>'
+      + '<td><span class="chan">' + esc(PAY_CHANNEL_LABEL[r.pay_channel] || '—') + '</span></td>'
+      + '<td><pre>' + esc(r.transaction_id || '—') + '</pre></td>'
+      + '<td>' + esc(r.paid_at || '—') + '</td>'
+      + '<td>' + esc(r.created_at || '') + '</td>'
+      + '<td><div class="sub-actions">' + acts + '</div></td>'
+      + '</tr>';
+  }
+  h += '</tbody></table>';
+  el.innerHTML = h;
+}
+
+async function refundOrder(orderNo) {
+  if (!confirm('确认将订单 ' + orderNo + ' 标记为已退款？此操作为演示模拟，不会真实退钱。')) return;
+  let res;
+  try {
+    res = await fetch('/api/pay/admin/orders/' + encodeURIComponent(orderNo) + '/refund', {
+      method: 'POST',
+      headers: { 'X-Admin-Key': adminKey() }
+    });
+  } catch (e) {
+    alert('退款失败：' + e.message);
+    return;
+  }
+  let data = null;
+  try { data = await res.json(); } catch (e) { /* 忽略 */ }
+  if (!res.ok) { alert('退款失败：' + ((data && data.detail) || res.status)); return; }
+  alert(data && data.already_refunded ? '该订单已退款' : '已完成模拟退款');
+  loadPayOrders();
+  load();
+}
+
 load();
 loadMerchants();
+loadPayOrders();
 </script>
 </body>
 </html>

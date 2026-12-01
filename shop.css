@@ -363,6 +363,79 @@
 .sug-manage-controls input:focus { border-color: var(--gold-2); background: #fff; }
 .sug-manage-controls input { flex: 1; min-width: 200px; }
 
+/* 订单卡里的支付信息（渠道 / 流水号 / 支付时间） */
+.ord-pay {
+  padding: 0 18px 10px; font-size: 12px; color: var(--muted);
+  line-height: 1.9; word-break: break-all;
+}
+.ord-pay b { color: var(--ink-2); font-weight: 600; }
+.order-status.s-refund { color: #8a3b36; background: rgba(184, 29, 29, .1); }
+
+/* ===== 聚合收银台二维码弹窗（电脑端） ===== */
+.payqr-mask {
+  position: fixed; inset: 0; z-index: 220; display: none;
+  align-items: center; justify-content: center; padding: 20px;
+  background: rgba(31, 20, 16, .56); backdrop-filter: blur(2px);
+}
+.payqr-mask.open { display: flex; }
+.payqr-modal {
+  position: relative; width: 100%; max-width: 400px; max-height: 92vh; overflow: auto;
+  background: #fff; border-radius: 16px; padding: 24px 24px 20px;
+  box-shadow: var(--shadow-lg); animation: payqrIn .18s ease-out;
+}
+@keyframes payqrIn { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+.payqr-close {
+  position: absolute; top: 8px; right: 10px; width: 30px; height: 30px;
+  border: 0; border-radius: 50%; background: transparent; color: var(--muted);
+  font-size: 22px; line-height: 1; cursor: pointer;
+}
+.payqr-close:hover { background: var(--paper-2); color: var(--ink); }
+.payqr-title { margin: 0; text-align: center; font-size: 17px; color: var(--ink); }
+.payqr-sub { margin: 6px 0 0; text-align: center; font-size: 12.5px; color: var(--muted); }
+.payqr-amount { margin: 14px 0 2px; text-align: center; font-size: 34px; font-weight: 800; color: var(--red-500); line-height: 1.1; }
+.payqr-amount i { font-style: normal; font-size: 18px; margin-right: 3px; }
+.payqr-order { margin: 4px 0 0; text-align: center; font-size: 12px; color: var(--muted); word-break: break-all; }
+.payqr-qr {
+  width: 216px; height: 216px; margin: 14px auto 6px; padding: 9px;
+  border: 1px solid var(--line); border-radius: 12px; background: #fff;
+  display: flex; align-items: center; justify-content: center;
+}
+.payqr-qr img, .payqr-qr canvas { display: block; width: 196px !important; height: 196px !important; }
+.payqr-hint { margin: 6px 0 0; text-align: center; font-size: 12.5px; color: var(--ink-2); }
+.payqr-tip { margin: 4px 0 0; text-align: center; font-size: 11.5px; color: var(--muted); }
+.payqr-status {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin-top: 14px; padding: 10px 12px; border-radius: 10px;
+  font-size: 13.5px; color: #a9761a; background: rgba(214, 166, 75, .16);
+}
+.payqr-status.paid { color: #1c6b3c; background: rgba(34, 160, 96, .12); }
+.payqr-status.refunded { color: #8a3b36; background: rgba(184, 29, 29, .1); }
+.payqr-status .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: payqrPulse 1.2s ease-in-out infinite; }
+@keyframes payqrPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.8); } }
+.payqr-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.payqr-btn {
+  display: block; width: 100%; padding: 11px 0; text-align: center;
+  background: var(--red-500); border: 1px solid var(--red-500); border-radius: 10px;
+  color: #fff; font-size: 14px; font-weight: 600; cursor: pointer;
+  font-family: inherit; transition: background .2s;
+}
+.payqr-btn:hover { background: var(--red-700); border-color: var(--red-700); }
+.payqr-btn.ghost { background: #fff; color: var(--ink-2); border-color: var(--line); }
+.payqr-btn.ghost:hover { background: var(--paper-2); color: var(--red-500); border-color: var(--gold-2); }
+.payqr-check {
+  width: 60px; height: 60px; margin: 6px auto 12px; border-radius: 50%;
+  background: rgba(34, 160, 96, .12); color: #22a060;
+  display: flex; align-items: center; justify-content: center; font-size: 30px;
+}
+.payqr-success h3 { margin: 0 0 6px; text-align: center; font-size: 18px; color: var(--ink); }
+.payqr-success .payqr-amount { margin-top: 0; font-size: 28px; }
+.payqr-meta {
+  margin-top: 12px; padding: 10px 14px; border-radius: 10px;
+  background: var(--paper-2); border: 1px solid var(--line);
+  font-size: 12.5px; color: var(--muted); line-height: 1.9; word-break: break-all;
+}
+.payqr-meta b { color: var(--ink); font-weight: 600; }
+
 @media (max-width: 860px) {
   .checkout-grid { grid-template-columns: 1fr; }
 }
@@ -374,4 +447,6 @@
   .pay-amount { font-size: 36px; }
   .order-bottom { flex-direction: column; align-items: flex-start; }
   .order-tail { margin-left: 0; width: 100%; justify-content: space-between; }
+  .payqr-mask { padding: 12px; }
+  .payqr-modal { padding: 20px 18px 18px; }
 }
